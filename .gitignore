@@ -3,5 +3,7 @@ node_modules/
 client/node_modules/
 server/node_modules/
 client/dist/
+PROPUESTA_COMERCIAL_IPS_ARCAL_archivos
+PROPUESTA_COMERCIAL_IPS_ARCAL_V2_archivos
 .env
 *.log
