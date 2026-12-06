@@ -532,7 +532,7 @@
         },
         {
           "tipo": "control",
-          "etiqueta": "Control o seguimiento (Segunda vez)",
+          "etiqueta": "Control o seguimiento",
           "codigoCups": "890301",
           "descripcionCups": "Consulta de control o seguimiento por medicina general"
         }
@@ -562,7 +562,7 @@
         },
         {
           "tipo": "control",
-          "etiqueta": "Control o seguimiento (Segunda vez)",
+          "etiqueta": "Control o seguimiento",
           "codigoCups": "890366",
           "descripcionCups": "Consulta de control o seguimiento por medicina interna"
         }
@@ -592,7 +592,7 @@
         },
         {
           "tipo": "control",
-          "etiqueta": "Control o seguimiento (Segunda vez)",
+          "etiqueta": "Control o seguimiento",
           "codigoCups": "890374",
           "descripcionCups": "Consulta de control o seguimiento por neurología"
         }
@@ -622,7 +622,7 @@
         },
         {
           "tipo": "control",
-          "etiqueta": "Control o seguimiento (Segunda vez)",
+          "etiqueta": "Control o seguimiento",
           "codigoCups": "890344",
           "descripcionCups": "Consulta de control o seguimiento por endocrinología"
         }
@@ -652,7 +652,7 @@
         },
         {
           "tipo": "control",
-          "etiqueta": "Control o seguimiento (Segunda vez)",
+          "etiqueta": "Control o seguimiento",
           "codigoCups": "890368",
           "descripcionCups": "Consulta de control o seguimiento por nefrología"
         }
@@ -682,7 +682,7 @@
         },
         {
           "tipo": "control",
-          "etiqueta": "Control o seguimiento (Segunda vez)",
+          "etiqueta": "Control o seguimiento",
           "codigoCups": "890351",
           "descripcionCups": "Consulta de control o seguimiento por hematología"
         }
@@ -712,7 +712,7 @@
         },
         {
           "tipo": "control",
-          "etiqueta": "Control o seguimiento (Segunda vez)",
+          "etiqueta": "Control o seguimiento",
           "codigoCups": "890388",
           "descripcionCups": "Consulta de control o seguimiento por reumatología"
         }
@@ -742,7 +742,7 @@
         },
         {
           "tipo": "control",
-          "etiqueta": "Control o seguimiento (Segunda vez)",
+          "etiqueta": "Control o seguimiento",
           "codigoCups": "890383",
           "descripcionCups": "Consulta de control o seguimiento por pediatría"
         }
@@ -772,7 +772,7 @@
         },
         {
           "tipo": "control",
-          "etiqueta": "Control o seguimiento (Segunda vez)",
+          "etiqueta": "Control o seguimiento",
           "codigoCups": "890350",
           "descripcionCups": "Consulta de control o seguimiento por ginecología y obstetricia"
         }
@@ -2105,7 +2105,7 @@
         },
         {
           "tipo": "control",
-          "etiqueta": "Control o seguimiento (Segunda vez)",
+          "etiqueta": "Control o seguimiento",
           "codigoCups": "890340",
           "descripcionCups": "Consulta de control o seguimiento por cirugía vascular"
         }
@@ -2158,7 +2158,7 @@
         },
         {
           "tipo": "control",
-          "etiqueta": "Control o seguimiento (Segunda vez)",
+          "etiqueta": "Control o seguimiento",
           "codigoCups": "890328",
           "descripcionCups": "Consulta de control o seguimiento por cardiología"
         }
@@ -2349,7 +2349,7 @@
         },
         {
           "tipo": "control",
-          "etiqueta": "Control o seguimiento (Segunda vez)",
+          "etiqueta": "Control o seguimiento",
           "codigoCups": "890382",
           "descripcionCups": "Consulta de control o seguimiento por otorrinolaringología"
         }
@@ -2723,7 +2723,7 @@
         },
         {
           "tipo": "control",
-          "etiqueta": "Control o seguimiento (Segunda vez)",
+          "etiqueta": "Control o seguimiento",
           "codigoCups": "890342",
           "descripcionCups": "Consulta de control o seguimiento por dermatología"
         }
@@ -3280,7 +3280,7 @@
         },
         {
           "tipo": "control",
-          "etiqueta": "Control o seguimiento (Segunda vez)",
+          "etiqueta": "Control o seguimiento",
           "codigoCups": "890394",
           "descripcionCups": "Consulta de control o seguimiento por urología"
         }
@@ -3402,7 +3402,7 @@
         },
         {
           "tipo": "control",
-          "etiqueta": "Control o seguimiento (Segunda vez)",
+          "etiqueta": "Control o seguimiento",
           "codigoCups": "890380",
           "descripcionCups": "Consulta de control o seguimiento por ortopedia y traumatología"
         }
@@ -3661,7 +3661,7 @@
         },
         {
           "tipo": "control",
-          "etiqueta": "Control o seguimiento (Segunda vez)",
+          "etiqueta": "Control o seguimiento",
           "codigoCups": "890335",
           "descripcionCups": "Consulta de control o seguimiento por cirugía general"
         }
@@ -3738,7 +3738,7 @@
         },
         {
           "tipo": "control",
-          "etiqueta": "Control o seguimiento (Segunda vez)",
+          "etiqueta": "Control o seguimiento",
           "codigoCups": "890312",
           "descripcionCups": "Consulta de control o seguimiento por terapia respiratoria"
         }
@@ -3931,7 +3931,7 @@
         },
         {
           "tipo": "control",
-          "etiqueta": "Control o seguimiento (Segunda vez)",
+          "etiqueta": "Control o seguimiento",
           "codigoCups": "890306",
           "descripcionCups": "Consulta de control o seguimiento por nutrición y dietética"
         }
@@ -3960,7 +3960,7 @@
         },
         {
           "tipo": "control",
-          "etiqueta": "Control o seguimiento (Segunda vez)",
+          "etiqueta": "Control o seguimiento",
           "codigoCups": "890313",
           "descripcionCups": "Consulta de control o seguimiento por terapia ocupacional"
         }
@@ -4915,6 +4915,90 @@
       "fecha": "2026-11-11T01:43:18.220Z",
       "accion": "CREAR_SEDE",
       "descripcion": "Nueva sede creada: Sede Mutatá en Medellín, Antioquia"
+    },
+    {
+      "id": "log-1794525981509",
+      "fecha": "2026-11-12T23:26:21.509Z",
+      "accion": "LOGIN_USUARIO",
+      "descripcion": "Usuario AndresMena (SUPERADMIN) inició sesión en el sistema."
+    },
+    {
+      "id": "log-1794526266373",
+      "fecha": "2026-11-12T23:31:06.373Z",
+      "accion": "GESTION_PQRS",
+      "descripcion": "PQRS PQRS-20261104-0003 actualizado a estado Respondido"
+    },
+    {
+      "id": "log-1795003626107",
+      "fecha": "2026-11-18T12:07:06.107Z",
+      "accion": "LOGIN_USUARIO",
+      "descripcion": "Usuario AndresMena (SUPERADMIN) inició sesión en el sistema."
+    },
+    {
+      "id": "log-1795022953563",
+      "fecha": "2026-11-18T17:29:13.563Z",
+      "accion": "LOGIN_USUARIO",
+      "descripcion": "Usuario AndresMena (SUPERADMIN) inició sesión en el sistema."
+    },
+    {
+      "id": "log-1795023152688",
+      "fecha": "2026-11-18T17:32:32.688Z",
+      "accion": "LOGIN_USUARIO",
+      "descripcion": "Usuario AndresMena (SUPERADMIN) inició sesión en el sistema."
+    },
+    {
+      "id": "log-1795023846556",
+      "fecha": "2026-11-18T17:44:06.556Z",
+      "accion": "MODIFICAR_USUARIO",
+      "descripcion": "Usuario @admin actualizado (Rol: ADMIN)"
+    },
+    {
+      "id": "log-1795023864826",
+      "fecha": "2026-11-18T17:44:24.826Z",
+      "accion": "LOGIN_USUARIO",
+      "descripcion": "Usuario admin (ADMIN) inició sesión en el sistema."
+    },
+    {
+      "id": "log-1795025234186",
+      "fecha": "2026-11-18T18:07:14.186Z",
+      "accion": "LOGIN_USUARIO",
+      "descripcion": "Usuario AndresMena (SUPERADMIN) inició sesión en el sistema."
+    },
+    {
+      "id": "log-1795026929433",
+      "fecha": "2026-11-18T18:35:29.433Z",
+      "accion": "LOGIN_USUARIO",
+      "descripcion": "Usuario AndresMena (SUPERADMIN) inició sesión en el sistema."
+    },
+    {
+      "id": "log-1795027021099",
+      "fecha": "2026-11-18T18:37:01.099Z",
+      "accion": "MODIFICAR_USUARIO",
+      "descripcion": "Usuario @laura.gomez actualizado (Rol: AGENTE)"
+    },
+    {
+      "id": "log-1795027043144",
+      "fecha": "2026-11-18T18:37:23.144Z",
+      "accion": "LOGIN_USUARIO",
+      "descripcion": "Usuario laura.gomez (AGENTE) inició sesión en el sistema."
+    },
+    {
+      "id": "log-1795289897721",
+      "fecha": "2026-11-21T19:38:17.721Z",
+      "accion": "LOGIN_USUARIO",
+      "descripcion": "Usuario AndresMena (SUPERADMIN) inició sesión en el sistema."
+    },
+    {
+      "id": "log-1795900884027",
+      "fecha": "2026-11-28T21:21:24.027Z",
+      "accion": "LOGIN_USUARIO",
+      "descripcion": "Usuario AndresMena (SUPERADMIN) inició sesión en el sistema."
+    },
+    {
+      "id": "log-1795901388202",
+      "fecha": "2026-11-28T21:29:48.202Z",
+      "accion": "LOGIN_USUARIO",
+      "descripcion": "Usuario AndresMena (SUPERADMIN) inició sesión en el sistema."
     }
   ],
   "usuarios": [
@@ -4958,7 +5042,7 @@
       "id": "usr-admin",
       "nombre": "Administrador Central IPS",
       "username": "admin",
-      "password": "admin123",
+      "password": "123456",
       "rol": "admin",
       "email": "admin@ipsarcal.com",
       "cargo": "Director de Operaciones & Admisiones",
@@ -4966,7 +5050,8 @@
         "sede-1",
         "sede-2",
         "sede-3",
-        "sede-4"
+        "sede-4",
+        "sede-7e12b259"
       ],
       "activo": true,
       "creadoEn": "2026-10-08T19:35:50.378Z"
@@ -4975,12 +5060,13 @@
       "id": "usr-agente-1",
       "nombre": "Laura Camila Gómez",
       "username": "laura.gomez",
-      "password": "123",
+      "password": "123456",
       "rol": "agente",
       "email": "laura.gomez@ipsarcal.com",
       "cargo": "Agente de Admisiones y Recepción",
       "sedesAsignadas": [
-        "sede-f66d9955"
+        "sede-f66d9955",
+        "sede-7e12b259"
       ],
       "activo": true,
       "creadoEn": "2026-10-08T19:35:50.378Z"
@@ -5015,22 +5101,121 @@
     }
   ],
   "departamentos": [
-    "Medicina general",
-    "Medicina interna y especialidades médicas",
-    "Ginecología y obstetricia",
-    "Imágenes diagnósticas — Ecografía general",
-    "Diagnóstico vascular y Doppler arterial y venoso",
-    "Cirugía vascular y cardiovascular",
-    "Cardiología y ayudas diagnósticas cardiovasculares",
-    "Otorrinolaringología",
-    "Dermatología y procedimientos dermatológicos menores",
-    "Urología",
-    "Ortopedia y traumatología",
-    "Cirugía general y procedimientos menores",
-    "Neumología y terapia respiratoria",
-    "Psicología, nutrición y terapias de apoyo",
-    "Otros procedimientos diagnósticos e intervencionistas",
-    "Rehabilitación cardiovascular y pulmonar"
+    {
+      "id": "dep-medicina-general-82bdcd",
+      "nombre": "Medicina General",
+      "activo": true
+    },
+    {
+      "id": "dep-medicina-interna-c84ec0",
+      "nombre": "Medicina Interna",
+      "activo": true
+    },
+    {
+      "id": "dep-neurologia-34a7c0",
+      "nombre": "Neurologia",
+      "activo": true
+    },
+    {
+      "id": "dep-endocrinologia-9e3a0d",
+      "nombre": "Endocrinologia",
+      "activo": true
+    },
+    {
+      "id": "dep-nefrologia-5f89a0",
+      "nombre": "Nefrologia",
+      "activo": true
+    },
+    {
+      "id": "dep-hematologia-fac4a2",
+      "nombre": "Hematologia",
+      "activo": true
+    },
+    {
+      "id": "dep-reumatologia-3c760f",
+      "nombre": "Reumatologia",
+      "activo": true
+    },
+    {
+      "id": "dep-pediatria-a1bc2e",
+      "nombre": "Pediatria",
+      "activo": true
+    },
+    {
+      "id": "dep-ginecobstetricia-d88be9",
+      "nombre": "Ginecobstetricia",
+      "activo": true
+    },
+    {
+      "id": "dep-imagenes-diagnosticas-e0951c",
+      "nombre": "Imagenes Diagnosticas",
+      "activo": true
+    },
+    {
+      "id": "dep-cirugia-vascular-947512",
+      "nombre": "Cirugia Vascular",
+      "activo": true
+    },
+    {
+      "id": "dep-cardiologia-10e727",
+      "nombre": "Cardiologia",
+      "activo": true
+    },
+    {
+      "id": "dep-diagnostico-vascular-4f04d3",
+      "nombre": "Diagnostico Vascular",
+      "activo": true
+    },
+    {
+      "id": "dep-terapia-ocupacional-172766",
+      "nombre": "Terapia Ocupacional",
+      "activo": true
+    },
+    {
+      "id": "dep-enfermeria-d5ce5a",
+      "nombre": "Enfermeria",
+      "activo": true
+    },
+    {
+      "id": "dep-otorrinolaringologia-0dfae3",
+      "nombre": "Otorrinolaringologia",
+      "activo": true
+    },
+    {
+      "id": "dep-dermatologia-6248b4",
+      "nombre": "Dermatologia",
+      "activo": true
+    },
+    {
+      "id": "dep-urologia-5963f5",
+      "nombre": "Urologia",
+      "activo": true
+    },
+    {
+      "id": "dep-ortopedia-y-o-traumatologia-68046a",
+      "nombre": "Ortopedia y/o Traumatologia",
+      "activo": true
+    },
+    {
+      "id": "dep-cirugia-general-7b833f",
+      "nombre": "Cirugia General",
+      "activo": true
+    },
+    {
+      "id": "dep-terapia-respiratoria-5bed19",
+      "nombre": "Terapia Respiratoria",
+      "activo": true
+    },
+    {
+      "id": "dep-psicologia-963251",
+      "nombre": "Psicologia",
+      "activo": true
+    },
+    {
+      "id": "dep-nutricion-y-dietetica-21439d",
+      "nombre": "Nutricion y Dietetica",
+      "activo": true
+    }
   ],
   "datosCuriosos": [
     {
@@ -5174,64 +5359,3814 @@
       "fecha": "2026-10-25"
     }
   ],
-  "pqrs": [
+  "pqrs": [],
+  "visitas": [
     {
-      "id": "pqrs-6174e093",
-      "radicado": "PQRS-20261104-0003",
-      "tipo": "Queja",
-      "nombreCompleto": "Andres",
-      "tipoDocumento": "CC",
-      "numeroDocumento": "1002086964",
-      "email": "felipemena2002@gmail.com",
-      "telefono": "1002086964",
-      "sedeId": "sede-7e12b259",
-      "servicio": "Consulta Médica Especializada",
-      "asunto": "Mal proceso",
-      "descripcion": "Me hicieron un mal proceso",
-      "adjuntos": [],
-      "estado": "Radicado",
-      "respuestaOficial": "",
-      "fechaRadicado": "2026-11-04T19:04:14.952Z",
-      "fechaRespuesta": null,
-      "atendidoPor": null
+      "id": "vis-1794778916589-on39",
+      "timestamp": 1794778916589,
+      "fecha": "2026-11-15",
+      "hora": "19:36",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
     },
     {
-      "id": "pqrs-1",
-      "radicado": "PQRS-2026-0012",
-      "tipo": "Felicitación",
-      "nombreCompleto": "Gloria Elena Restrepo",
-      "tipoDocumento": "CC",
-      "numeroDocumento": "43512890",
-      "email": "gloria.restrepo@gmail.com",
-      "telefono": "3124567890",
-      "sedeId": "sede-3",
-      "servicio": "Consulta Médica Especializada - Cardiología",
-      "asunto": "Agradecimiento por excelente atención del especialista",
-      "descripcion": "Deseo manifestar mi felicitación al equipo asistencial de la sede Medellín El Poblado por la puntualidad, calidez humana y claridad durante la consulta y entrega de resultados.",
-      "estado": "Cerrado",
-      "respuestaOficial": "Apreciada usuaria: Reciba un cordial saludo de la Dirección Médica de IPS ARCAL. Agradecemos su reconocimiento, el cual ha sido transmitido al equipo asistencial. Continuamos comprometidos con su bienestar y trato humanizado.",
-      "fechaRadicado": "2026-10-25T10:15:00.000Z",
-      "fechaRespuesta": "2026-11-04T05:31:06.221Z",
-      "atendidoPor": "Ingeniero Andres Felipe"
+      "id": "vis-1794778916589-nbqs",
+      "timestamp": 1794778916589,
+      "fecha": "2026-11-15",
+      "hora": "20:19",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
     },
     {
-      "id": "pqrs-2",
-      "radicado": "PQRS-2026-0018",
-      "tipo": "Petición",
-      "nombreCompleto": "Carlos Alberto Morales",
-      "tipoDocumento": "CC",
-      "numeroDocumento": "71298450",
-      "email": "carlos.morales@hotmail.com",
-      "telefono": "3008912345",
-      "sedeId": "sede-3",
-      "servicio": "Imágenes Diagnósticas & Radiología",
-      "asunto": "Solicitud de copia de informe radiológico con firma digital",
-      "descripcion": "Requiero que me sea remitida una copia del reporte oficial firmado digitalmente del estudio radiológico de columna lumbar realizado el pasado viernes.",
-      "estado": "En trámite",
-      "respuestaOficial": "",
-      "fechaRadicado": "2026-11-01T09:00:00.000Z",
-      "fechaRespuesta": null,
-      "atendidoPor": null
+      "id": "vis-1794778916589-71xr",
+      "timestamp": 1794778916589,
+      "fecha": "2026-11-15",
+      "hora": "17:34",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1794778916589-s526",
+      "timestamp": 1794778916589,
+      "fecha": "2026-11-15",
+      "hora": "09:27",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1794778916589-am83",
+      "timestamp": 1794778916589,
+      "fecha": "2026-11-15",
+      "hora": "19:19",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1794778916589-phcp",
+      "timestamp": 1794778916589,
+      "fecha": "2026-11-15",
+      "hora": "15:24",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1794778916589-rj5w",
+      "timestamp": 1794778916589,
+      "fecha": "2026-11-15",
+      "hora": "19:31",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "movil",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1794778916589-y5a5",
+      "timestamp": 1794778916589,
+      "fecha": "2026-11-15",
+      "hora": "07:36",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1794778916589-cvea",
+      "timestamp": 1794778916589,
+      "fecha": "2026-11-15",
+      "hora": "13:29",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1794778916589-ztzy",
+      "timestamp": 1794778916589,
+      "fecha": "2026-11-15",
+      "hora": "15:53",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "tablet",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1794778916589-2ws2",
+      "timestamp": 1794778916589,
+      "fecha": "2026-11-15",
+      "hora": "16:51",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1794778916589-mnlt",
+      "timestamp": 1794778916589,
+      "fecha": "2026-11-15",
+      "hora": "08:32",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "computador",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1794778916589-tnsw",
+      "timestamp": 1794778916589,
+      "fecha": "2026-11-15",
+      "hora": "08:51",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1794778916589-nurz",
+      "timestamp": 1794778916589,
+      "fecha": "2026-11-15",
+      "hora": "17:14",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1794778916589-5u73",
+      "timestamp": 1794778916589,
+      "fecha": "2026-11-15",
+      "hora": "07:15",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "tablet",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1794778916589-64ap",
+      "timestamp": 1794778916589,
+      "fecha": "2026-11-15",
+      "hora": "07:43",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "computador",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1794778916589-uwkh",
+      "timestamp": 1794778916589,
+      "fecha": "2026-11-15",
+      "hora": "11:58",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1794778916589-dvli",
+      "timestamp": 1794778916589,
+      "fecha": "2026-11-15",
+      "hora": "14:25",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1794778916589-pyag",
+      "timestamp": 1794778916589,
+      "fecha": "2026-11-15",
+      "hora": "12:44",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "computador",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1794778916589-xyqz",
+      "timestamp": 1794778916589,
+      "fecha": "2026-11-15",
+      "hora": "13:53",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1794865316589-8792",
+      "timestamp": 1794865316589,
+      "fecha": "2026-11-16",
+      "hora": "07:36",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1794865316589-tviz",
+      "timestamp": 1794865316589,
+      "fecha": "2026-11-16",
+      "hora": "07:59",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "movil",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1794865316589-9a18",
+      "timestamp": 1794865316589,
+      "fecha": "2026-11-16",
+      "hora": "20:22",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "computador",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1794865316589-4pzp",
+      "timestamp": 1794865316589,
+      "fecha": "2026-11-16",
+      "hora": "08:02",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "computador",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1794865316589-85py",
+      "timestamp": 1794865316589,
+      "fecha": "2026-11-16",
+      "hora": "19:21",
+      "seccion": "Atención al Ciudadano (PQRS)",
+      "dispositivo": "movil",
+      "ruta": "/#pqrs"
+    },
+    {
+      "id": "vis-1794865316589-apun",
+      "timestamp": 1794865316589,
+      "fecha": "2026-11-16",
+      "hora": "10:45",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1794865316589-zv5o",
+      "timestamp": 1794865316589,
+      "fecha": "2026-11-16",
+      "hora": "17:58",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1794865316589-b0me",
+      "timestamp": 1794865316589,
+      "fecha": "2026-11-16",
+      "hora": "17:07",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "computador",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1794865316589-wpyj",
+      "timestamp": 1794865316589,
+      "fecha": "2026-11-16",
+      "hora": "15:39",
+      "seccion": "Portal Institucional",
+      "dispositivo": "tablet",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1794865316589-4pmu",
+      "timestamp": 1794865316589,
+      "fecha": "2026-11-16",
+      "hora": "13:44",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1794865316589-04y2",
+      "timestamp": 1794865316589,
+      "fecha": "2026-11-16",
+      "hora": "17:26",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "movil",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1794865316589-s2wg",
+      "timestamp": 1794865316589,
+      "fecha": "2026-11-16",
+      "hora": "13:50",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1794865316589-e4wm",
+      "timestamp": 1794865316589,
+      "fecha": "2026-11-16",
+      "hora": "15:26",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "tablet",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1794865316589-3og9",
+      "timestamp": 1794865316589,
+      "fecha": "2026-11-16",
+      "hora": "18:44",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1794865316589-lztw",
+      "timestamp": 1794865316589,
+      "fecha": "2026-11-16",
+      "hora": "11:28",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "computador",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1794865316589-0t4d",
+      "timestamp": 1794865316589,
+      "fecha": "2026-11-16",
+      "hora": "16:27",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1794865316589-0tqv",
+      "timestamp": 1794865316589,
+      "fecha": "2026-11-16",
+      "hora": "12:36",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1794865316589-eoz5",
+      "timestamp": 1794865316589,
+      "fecha": "2026-11-16",
+      "hora": "13:08",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "movil",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1794865316589-dgsa",
+      "timestamp": 1794865316589,
+      "fecha": "2026-11-16",
+      "hora": "09:30",
+      "seccion": "Atención al Ciudadano (PQRS)",
+      "dispositivo": "movil",
+      "ruta": "/#pqrs"
+    },
+    {
+      "id": "vis-1794865316589-9vxa",
+      "timestamp": 1794865316589,
+      "fecha": "2026-11-16",
+      "hora": "12:35",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1794865316589-xzgw",
+      "timestamp": 1794865316589,
+      "fecha": "2026-11-16",
+      "hora": "15:47",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "computador",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1794865316589-uz0t",
+      "timestamp": 1794865316589,
+      "fecha": "2026-11-16",
+      "hora": "14:32",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1794865316589-mxnl",
+      "timestamp": 1794865316589,
+      "fecha": "2026-11-16",
+      "hora": "16:00",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1794865316589-ij1r",
+      "timestamp": 1794865316589,
+      "fecha": "2026-11-16",
+      "hora": "07:58",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1794865316589-8lfb",
+      "timestamp": 1794865316589,
+      "fecha": "2026-11-16",
+      "hora": "14:17",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1794865316589-z5mq",
+      "timestamp": 1794865316589,
+      "fecha": "2026-11-16",
+      "hora": "11:26",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1794865316589-q0qz",
+      "timestamp": 1794865316589,
+      "fecha": "2026-11-16",
+      "hora": "18:38",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1794951716589-eqda",
+      "timestamp": 1794951716589,
+      "fecha": "2026-11-17",
+      "hora": "10:16",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1794951716589-uyyd",
+      "timestamp": 1794951716589,
+      "fecha": "2026-11-17",
+      "hora": "18:06",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1794951716589-v5dr",
+      "timestamp": 1794951716589,
+      "fecha": "2026-11-17",
+      "hora": "10:33",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1794951716589-taop",
+      "timestamp": 1794951716589,
+      "fecha": "2026-11-17",
+      "hora": "07:40",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1794951716589-xs6k",
+      "timestamp": 1794951716589,
+      "fecha": "2026-11-17",
+      "hora": "09:52",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "computador",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1794951716589-phcj",
+      "timestamp": 1794951716589,
+      "fecha": "2026-11-17",
+      "hora": "11:19",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1794951716589-u99m",
+      "timestamp": 1794951716589,
+      "fecha": "2026-11-17",
+      "hora": "09:11",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "movil",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1794951716589-n6rt",
+      "timestamp": 1794951716589,
+      "fecha": "2026-11-17",
+      "hora": "20:32",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1794951716589-ot43",
+      "timestamp": 1794951716589,
+      "fecha": "2026-11-17",
+      "hora": "13:51",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1794951716589-vl0g",
+      "timestamp": 1794951716589,
+      "fecha": "2026-11-17",
+      "hora": "14:53",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1794951716589-owpw",
+      "timestamp": 1794951716589,
+      "fecha": "2026-11-17",
+      "hora": "10:18",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "movil",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1794951716589-mzsf",
+      "timestamp": 1794951716589,
+      "fecha": "2026-11-17",
+      "hora": "07:58",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "computador",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1794951716589-wmgt",
+      "timestamp": 1794951716589,
+      "fecha": "2026-11-17",
+      "hora": "18:13",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1794951716589-m9ba",
+      "timestamp": 1794951716589,
+      "fecha": "2026-11-17",
+      "hora": "16:43",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1794951716589-fc9k",
+      "timestamp": 1794951716589,
+      "fecha": "2026-11-17",
+      "hora": "17:48",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1794951716589-l0k4",
+      "timestamp": 1794951716589,
+      "fecha": "2026-11-17",
+      "hora": "14:31",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "movil",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1794951716589-jgol",
+      "timestamp": 1794951716589,
+      "fecha": "2026-11-17",
+      "hora": "14:36",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1794951716589-8hph",
+      "timestamp": 1794951716589,
+      "fecha": "2026-11-17",
+      "hora": "10:08",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795038116589-m1yb",
+      "timestamp": 1795038116589,
+      "fecha": "2026-11-18",
+      "hora": "08:45",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795038116589-masw",
+      "timestamp": 1795038116589,
+      "fecha": "2026-11-18",
+      "hora": "07:28",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "computador",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1795038116589-6t4p",
+      "timestamp": 1795038116589,
+      "fecha": "2026-11-18",
+      "hora": "09:55",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795038116589-otdf",
+      "timestamp": 1795038116589,
+      "fecha": "2026-11-18",
+      "hora": "14:35",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795038116589-kj73",
+      "timestamp": 1795038116589,
+      "fecha": "2026-11-18",
+      "hora": "17:36",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795038116589-i889",
+      "timestamp": 1795038116589,
+      "fecha": "2026-11-18",
+      "hora": "19:38",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795038116589-m8hq",
+      "timestamp": 1795038116589,
+      "fecha": "2026-11-18",
+      "hora": "07:01",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795038116589-rflm",
+      "timestamp": 1795038116589,
+      "fecha": "2026-11-18",
+      "hora": "09:20",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795038116589-jsnm",
+      "timestamp": 1795038116589,
+      "fecha": "2026-11-18",
+      "hora": "08:23",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795038116589-ogpe",
+      "timestamp": 1795038116589,
+      "fecha": "2026-11-18",
+      "hora": "15:56",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795038116589-h813",
+      "timestamp": 1795038116589,
+      "fecha": "2026-11-18",
+      "hora": "09:30",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795038116589-4c3e",
+      "timestamp": 1795038116589,
+      "fecha": "2026-11-18",
+      "hora": "08:26",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795038116589-sa6y",
+      "timestamp": 1795038116589,
+      "fecha": "2026-11-18",
+      "hora": "17:16",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795038116589-6wqx",
+      "timestamp": 1795038116589,
+      "fecha": "2026-11-18",
+      "hora": "07:51",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795038116589-l0c7",
+      "timestamp": 1795038116589,
+      "fecha": "2026-11-18",
+      "hora": "14:59",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795038116589-n3zo",
+      "timestamp": 1795038116589,
+      "fecha": "2026-11-18",
+      "hora": "08:34",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795038116589-game",
+      "timestamp": 1795038116589,
+      "fecha": "2026-11-18",
+      "hora": "18:21",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795038116589-1brm",
+      "timestamp": 1795038116589,
+      "fecha": "2026-11-18",
+      "hora": "09:29",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795038116589-fday",
+      "timestamp": 1795038116589,
+      "fecha": "2026-11-18",
+      "hora": "12:16",
+      "seccion": "Atención al Ciudadano (PQRS)",
+      "dispositivo": "movil",
+      "ruta": "/#pqrs"
+    },
+    {
+      "id": "vis-1795038116589-odff",
+      "timestamp": 1795038116589,
+      "fecha": "2026-11-18",
+      "hora": "12:51",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795038116589-0yjm",
+      "timestamp": 1795038116589,
+      "fecha": "2026-11-18",
+      "hora": "16:25",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795038116589-4slg",
+      "timestamp": 1795038116589,
+      "fecha": "2026-11-18",
+      "hora": "20:09",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "computador",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795038116589-rnyc",
+      "timestamp": 1795038116589,
+      "fecha": "2026-11-18",
+      "hora": "07:29",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795124516589-uw1p",
+      "timestamp": 1795124516589,
+      "fecha": "2026-11-19",
+      "hora": "07:32",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "movil",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1795124516589-wvg8",
+      "timestamp": 1795124516589,
+      "fecha": "2026-11-19",
+      "hora": "07:36",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795124516589-9ygw",
+      "timestamp": 1795124516589,
+      "fecha": "2026-11-19",
+      "hora": "13:55",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795124516589-n875",
+      "timestamp": 1795124516589,
+      "fecha": "2026-11-19",
+      "hora": "19:30",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795124516589-h5y4",
+      "timestamp": 1795124516589,
+      "fecha": "2026-11-19",
+      "hora": "09:55",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795124516589-cjp7",
+      "timestamp": 1795124516589,
+      "fecha": "2026-11-19",
+      "hora": "15:02",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "computador",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795124516589-ew56",
+      "timestamp": 1795124516589,
+      "fecha": "2026-11-19",
+      "hora": "17:32",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795124516589-9k2d",
+      "timestamp": 1795124516589,
+      "fecha": "2026-11-19",
+      "hora": "08:11",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795124516589-y16p",
+      "timestamp": 1795124516589,
+      "fecha": "2026-11-19",
+      "hora": "17:03",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795124516589-13fx",
+      "timestamp": 1795124516589,
+      "fecha": "2026-11-19",
+      "hora": "11:56",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795124516589-fpzt",
+      "timestamp": 1795124516589,
+      "fecha": "2026-11-19",
+      "hora": "08:25",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795124516589-yhg0",
+      "timestamp": 1795124516589,
+      "fecha": "2026-11-19",
+      "hora": "14:42",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795124516589-sdw5",
+      "timestamp": 1795124516589,
+      "fecha": "2026-11-19",
+      "hora": "08:47",
+      "seccion": "Atención al Ciudadano (PQRS)",
+      "dispositivo": "computador",
+      "ruta": "/#pqrs"
+    },
+    {
+      "id": "vis-1795124516589-sc7n",
+      "timestamp": 1795124516589,
+      "fecha": "2026-11-19",
+      "hora": "07:51",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795124516589-97oc",
+      "timestamp": 1795124516589,
+      "fecha": "2026-11-19",
+      "hora": "07:04",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795124516589-2q1z",
+      "timestamp": 1795124516589,
+      "fecha": "2026-11-19",
+      "hora": "07:22",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795124516589-6ivd",
+      "timestamp": 1795124516589,
+      "fecha": "2026-11-19",
+      "hora": "20:49",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795124516589-iado",
+      "timestamp": 1795124516589,
+      "fecha": "2026-11-19",
+      "hora": "13:18",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795124516589-bhfq",
+      "timestamp": 1795124516589,
+      "fecha": "2026-11-19",
+      "hora": "19:40",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795124516589-v0h5",
+      "timestamp": 1795124516589,
+      "fecha": "2026-11-19",
+      "hora": "08:36",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795210916589-2tqv",
+      "timestamp": 1795210916589,
+      "fecha": "2026-11-20",
+      "hora": "14:12",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795210916589-jfkp",
+      "timestamp": 1795210916589,
+      "fecha": "2026-11-20",
+      "hora": "07:39",
+      "seccion": "Atención al Ciudadano (PQRS)",
+      "dispositivo": "computador",
+      "ruta": "/#pqrs"
+    },
+    {
+      "id": "vis-1795210916589-9i2c",
+      "timestamp": 1795210916589,
+      "fecha": "2026-11-20",
+      "hora": "17:12",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795210916589-byn0",
+      "timestamp": 1795210916589,
+      "fecha": "2026-11-20",
+      "hora": "11:27",
+      "seccion": "Atención al Ciudadano (PQRS)",
+      "dispositivo": "computador",
+      "ruta": "/#pqrs"
+    },
+    {
+      "id": "vis-1795210916589-1os8",
+      "timestamp": 1795210916589,
+      "fecha": "2026-11-20",
+      "hora": "15:56",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795210916589-9ocz",
+      "timestamp": 1795210916589,
+      "fecha": "2026-11-20",
+      "hora": "07:18",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795210916589-ql2l",
+      "timestamp": 1795210916589,
+      "fecha": "2026-11-20",
+      "hora": "12:53",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795210916589-opwh",
+      "timestamp": 1795210916589,
+      "fecha": "2026-11-20",
+      "hora": "15:44",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795210916589-1rrc",
+      "timestamp": 1795210916589,
+      "fecha": "2026-11-20",
+      "hora": "16:45",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795210916589-4qbq",
+      "timestamp": 1795210916589,
+      "fecha": "2026-11-20",
+      "hora": "12:00",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795210916589-borm",
+      "timestamp": 1795210916589,
+      "fecha": "2026-11-20",
+      "hora": "09:22",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795210916589-0vhk",
+      "timestamp": 1795210916589,
+      "fecha": "2026-11-20",
+      "hora": "12:50",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795210916589-kmt8",
+      "timestamp": 1795210916589,
+      "fecha": "2026-11-20",
+      "hora": "07:04",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "computador",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795210916589-1vnz",
+      "timestamp": 1795210916589,
+      "fecha": "2026-11-20",
+      "hora": "15:02",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795210916589-xt69",
+      "timestamp": 1795210916589,
+      "fecha": "2026-11-20",
+      "hora": "15:53",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795210916589-bgl0",
+      "timestamp": 1795210916589,
+      "fecha": "2026-11-20",
+      "hora": "18:29",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795210916589-g8bd",
+      "timestamp": 1795210916589,
+      "fecha": "2026-11-20",
+      "hora": "18:02",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795210916589-7mf8",
+      "timestamp": 1795210916589,
+      "fecha": "2026-11-20",
+      "hora": "12:28",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795210916589-9cjb",
+      "timestamp": 1795210916589,
+      "fecha": "2026-11-20",
+      "hora": "17:13",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795210916589-79ic",
+      "timestamp": 1795210916589,
+      "fecha": "2026-11-20",
+      "hora": "07:03",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "movil",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1795210916589-fzez",
+      "timestamp": 1795210916589,
+      "fecha": "2026-11-20",
+      "hora": "15:07",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795210916589-m0x7",
+      "timestamp": 1795210916589,
+      "fecha": "2026-11-20",
+      "hora": "15:50",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795210916589-ft5d",
+      "timestamp": 1795210916589,
+      "fecha": "2026-11-20",
+      "hora": "17:21",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795210916589-lplk",
+      "timestamp": 1795210916589,
+      "fecha": "2026-11-20",
+      "hora": "11:00",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795210916589-qkw9",
+      "timestamp": 1795210916589,
+      "fecha": "2026-11-20",
+      "hora": "17:45",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795210916589-8t3t",
+      "timestamp": 1795210916589,
+      "fecha": "2026-11-20",
+      "hora": "14:39",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795210916589-av8r",
+      "timestamp": 1795210916589,
+      "fecha": "2026-11-20",
+      "hora": "17:05",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795210916589-93d0",
+      "timestamp": 1795210916589,
+      "fecha": "2026-11-20",
+      "hora": "11:20",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795210916589-7e1x",
+      "timestamp": 1795210916589,
+      "fecha": "2026-11-20",
+      "hora": "08:25",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795210916589-2nkd",
+      "timestamp": 1795210916589,
+      "fecha": "2026-11-20",
+      "hora": "09:16",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795210916589-4h9m",
+      "timestamp": 1795210916589,
+      "fecha": "2026-11-20",
+      "hora": "16:03",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795210916589-ouaz",
+      "timestamp": 1795210916589,
+      "fecha": "2026-11-20",
+      "hora": "18:46",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795297316589-5hk6",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "10:25",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795297316589-jlr9",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "17:09",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795297316589-mbo3",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "20:01",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795297316589-5ukh",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "07:11",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "movil",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1795297316589-5nj8",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "11:15",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795297316589-s60h",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "13:18",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795297316589-v0ab",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "19:10",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795297316589-jllu",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "13:03",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "computador",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795297316589-ogh4",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "07:26",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795297316589-aig1",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "12:47",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795297316589-grla",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "13:37",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795297316589-4eno",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "17:43",
+      "seccion": "Portal Institucional",
+      "dispositivo": "tablet",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795297316589-uqqm",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "18:50",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795297316589-20bg",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "15:40",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795297316589-tnrt",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "20:50",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795297316589-r9nr",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "16:21",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "tablet",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1795297316589-ujfx",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "10:35",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795297316589-7zer",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "07:56",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795297316589-tbvr",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "20:07",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795297316589-18x7",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "10:21",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795297316589-meoe",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "17:43",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795297316589-vxax",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "10:40",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795297316589-jg98",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "20:44",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "movil",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1795297316589-cjku",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "07:07",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "movil",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1795297316589-b1ie",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "17:54",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "tablet",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795297316589-3jvl",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "18:04",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795297316589-udc4",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "16:12",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795297316589-5czg",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "08:44",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795297316589-s6qr",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "08:10",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795297316589-yc7p",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "11:24",
+      "seccion": "Atención al Ciudadano (PQRS)",
+      "dispositivo": "computador",
+      "ruta": "/#pqrs"
+    },
+    {
+      "id": "vis-1795297316589-c8mz",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "11:47",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795297316589-i04d",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "12:58",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795297316589-y7yx",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "19:04",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795297316589-8kb0",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "10:54",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795297316589-zr7e",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "11:11",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795297316589-zh8k",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "07:50",
+      "seccion": "Atención al Ciudadano (PQRS)",
+      "dispositivo": "movil",
+      "ruta": "/#pqrs"
+    },
+    {
+      "id": "vis-1795297316589-mtf3",
+      "timestamp": 1795297316589,
+      "fecha": "2026-11-21",
+      "hora": "13:56",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795383716589-1qfk",
+      "timestamp": 1795383716589,
+      "fecha": "2026-11-22",
+      "hora": "14:21",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795383716589-4bfj",
+      "timestamp": 1795383716589,
+      "fecha": "2026-11-22",
+      "hora": "08:24",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795383716589-49ba",
+      "timestamp": 1795383716589,
+      "fecha": "2026-11-22",
+      "hora": "08:55",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795383716589-8wux",
+      "timestamp": 1795383716589,
+      "fecha": "2026-11-22",
+      "hora": "12:36",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "computador",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795383716589-i4mb",
+      "timestamp": 1795383716589,
+      "fecha": "2026-11-22",
+      "hora": "16:48",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795383716589-ztcn",
+      "timestamp": 1795383716589,
+      "fecha": "2026-11-22",
+      "hora": "14:20",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795383716589-ea8w",
+      "timestamp": 1795383716589,
+      "fecha": "2026-11-22",
+      "hora": "19:04",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795383716589-w2ml",
+      "timestamp": 1795383716589,
+      "fecha": "2026-11-22",
+      "hora": "18:29",
+      "seccion": "Atención al Ciudadano (PQRS)",
+      "dispositivo": "tablet",
+      "ruta": "/#pqrs"
+    },
+    {
+      "id": "vis-1795383716589-b526",
+      "timestamp": 1795383716589,
+      "fecha": "2026-11-22",
+      "hora": "10:56",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795383716589-hphl",
+      "timestamp": 1795383716589,
+      "fecha": "2026-11-22",
+      "hora": "16:19",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795383716589-5lqa",
+      "timestamp": 1795383716589,
+      "fecha": "2026-11-22",
+      "hora": "18:52",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795383716589-nohq",
+      "timestamp": 1795383716589,
+      "fecha": "2026-11-22",
+      "hora": "10:08",
+      "seccion": "Atención al Ciudadano (PQRS)",
+      "dispositivo": "computador",
+      "ruta": "/#pqrs"
+    },
+    {
+      "id": "vis-1795383716589-5t23",
+      "timestamp": 1795383716589,
+      "fecha": "2026-11-22",
+      "hora": "18:27",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795383716589-kw74",
+      "timestamp": 1795383716589,
+      "fecha": "2026-11-22",
+      "hora": "11:14",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795383716589-3h14",
+      "timestamp": 1795383716589,
+      "fecha": "2026-11-22",
+      "hora": "08:45",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795383716589-euvc",
+      "timestamp": 1795383716589,
+      "fecha": "2026-11-22",
+      "hora": "18:43",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795383716589-5d2s",
+      "timestamp": 1795383716589,
+      "fecha": "2026-11-22",
+      "hora": "18:54",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795383716589-kjms",
+      "timestamp": 1795383716589,
+      "fecha": "2026-11-22",
+      "hora": "08:35",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795383716589-kiik",
+      "timestamp": 1795383716589,
+      "fecha": "2026-11-22",
+      "hora": "14:38",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795383716589-21ez",
+      "timestamp": 1795383716589,
+      "fecha": "2026-11-22",
+      "hora": "12:11",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795383716589-i863",
+      "timestamp": 1795383716589,
+      "fecha": "2026-11-22",
+      "hora": "14:04",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795383716589-jg2d",
+      "timestamp": 1795383716589,
+      "fecha": "2026-11-22",
+      "hora": "20:00",
+      "seccion": "Atención al Ciudadano (PQRS)",
+      "dispositivo": "movil",
+      "ruta": "/#pqrs"
+    },
+    {
+      "id": "vis-1795383716589-cg96",
+      "timestamp": 1795383716589,
+      "fecha": "2026-11-22",
+      "hora": "15:04",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795383716589-jd40",
+      "timestamp": 1795383716589,
+      "fecha": "2026-11-22",
+      "hora": "13:18",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795383716589-mus4",
+      "timestamp": 1795383716589,
+      "fecha": "2026-11-22",
+      "hora": "20:40",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "movil",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1795383716589-qbex",
+      "timestamp": 1795383716589,
+      "fecha": "2026-11-22",
+      "hora": "11:02",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795383716589-tlbo",
+      "timestamp": 1795383716589,
+      "fecha": "2026-11-22",
+      "hora": "07:45",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795470116589-47f6",
+      "timestamp": 1795470116589,
+      "fecha": "2026-11-23",
+      "hora": "16:39",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795470116589-8tbv",
+      "timestamp": 1795470116589,
+      "fecha": "2026-11-23",
+      "hora": "17:21",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "tablet",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795470116589-whmg",
+      "timestamp": 1795470116589,
+      "fecha": "2026-11-23",
+      "hora": "13:27",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "movil",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1795470116589-dcq8",
+      "timestamp": 1795470116589,
+      "fecha": "2026-11-23",
+      "hora": "07:24",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795470116589-sle8",
+      "timestamp": 1795470116589,
+      "fecha": "2026-11-23",
+      "hora": "20:35",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "movil",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1795470116589-atzs",
+      "timestamp": 1795470116589,
+      "fecha": "2026-11-23",
+      "hora": "07:05",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795470116589-jonu",
+      "timestamp": 1795470116589,
+      "fecha": "2026-11-23",
+      "hora": "14:10",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "computador",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795470116589-7bdc",
+      "timestamp": 1795470116589,
+      "fecha": "2026-11-23",
+      "hora": "10:08",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795470116589-k4c5",
+      "timestamp": 1795470116589,
+      "fecha": "2026-11-23",
+      "hora": "14:30",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "tablet",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795470116589-8gky",
+      "timestamp": 1795470116589,
+      "fecha": "2026-11-23",
+      "hora": "17:20",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795470116589-r2ft",
+      "timestamp": 1795470116589,
+      "fecha": "2026-11-23",
+      "hora": "17:01",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795470116589-dxh6",
+      "timestamp": 1795470116589,
+      "fecha": "2026-11-23",
+      "hora": "15:50",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "computador",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795470116589-mzas",
+      "timestamp": 1795470116589,
+      "fecha": "2026-11-23",
+      "hora": "07:36",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795470116589-6fb4",
+      "timestamp": 1795470116589,
+      "fecha": "2026-11-23",
+      "hora": "10:09",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795470116589-ydr2",
+      "timestamp": 1795470116589,
+      "fecha": "2026-11-23",
+      "hora": "11:46",
+      "seccion": "Portal Institucional",
+      "dispositivo": "tablet",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795470116589-d78u",
+      "timestamp": 1795470116589,
+      "fecha": "2026-11-23",
+      "hora": "12:59",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795470116589-kprm",
+      "timestamp": 1795470116589,
+      "fecha": "2026-11-23",
+      "hora": "07:20",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795470116589-itwq",
+      "timestamp": 1795470116589,
+      "fecha": "2026-11-23",
+      "hora": "17:43",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "movil",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1795470116589-rmw9",
+      "timestamp": 1795470116589,
+      "fecha": "2026-11-23",
+      "hora": "15:37",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "computador",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795470116589-v1u6",
+      "timestamp": 1795470116589,
+      "fecha": "2026-11-23",
+      "hora": "08:19",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795470116589-nbco",
+      "timestamp": 1795470116589,
+      "fecha": "2026-11-23",
+      "hora": "18:56",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795470116589-s3cz",
+      "timestamp": 1795470116589,
+      "fecha": "2026-11-23",
+      "hora": "20:59",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795470116589-n29b",
+      "timestamp": 1795470116589,
+      "fecha": "2026-11-23",
+      "hora": "12:43",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795470116589-fydt",
+      "timestamp": 1795470116589,
+      "fecha": "2026-11-23",
+      "hora": "15:30",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795470116589-j1rl",
+      "timestamp": 1795470116589,
+      "fecha": "2026-11-23",
+      "hora": "10:00",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "computador",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795470116589-lydu",
+      "timestamp": 1795470116589,
+      "fecha": "2026-11-23",
+      "hora": "11:17",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795470116589-gk2g",
+      "timestamp": 1795470116589,
+      "fecha": "2026-11-23",
+      "hora": "18:08",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795470116589-96l4",
+      "timestamp": 1795470116589,
+      "fecha": "2026-11-23",
+      "hora": "11:17",
+      "seccion": "Atención al Ciudadano (PQRS)",
+      "dispositivo": "movil",
+      "ruta": "/#pqrs"
+    },
+    {
+      "id": "vis-1795470116589-fy8t",
+      "timestamp": 1795470116589,
+      "fecha": "2026-11-23",
+      "hora": "08:39",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795470116589-nbkn",
+      "timestamp": 1795470116589,
+      "fecha": "2026-11-23",
+      "hora": "18:59",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "computador",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795470116589-d73v",
+      "timestamp": 1795470116589,
+      "fecha": "2026-11-23",
+      "hora": "12:58",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795470116589-6e89",
+      "timestamp": 1795470116589,
+      "fecha": "2026-11-23",
+      "hora": "17:12",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "computador",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1795470116589-bo2g",
+      "timestamp": 1795470116589,
+      "fecha": "2026-11-23",
+      "hora": "12:46",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795470116589-dqpd",
+      "timestamp": 1795470116589,
+      "fecha": "2026-11-23",
+      "hora": "10:42",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "movil",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1795556516589-0yq6",
+      "timestamp": 1795556516589,
+      "fecha": "2026-11-24",
+      "hora": "09:13",
+      "seccion": "Atención al Ciudadano (PQRS)",
+      "dispositivo": "computador",
+      "ruta": "/#pqrs"
+    },
+    {
+      "id": "vis-1795556516589-m9b4",
+      "timestamp": 1795556516589,
+      "fecha": "2026-11-24",
+      "hora": "16:56",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795556516589-rrta",
+      "timestamp": 1795556516589,
+      "fecha": "2026-11-24",
+      "hora": "07:28",
+      "seccion": "Portal Institucional",
+      "dispositivo": "tablet",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795556516589-nyid",
+      "timestamp": 1795556516589,
+      "fecha": "2026-11-24",
+      "hora": "13:48",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795556516589-wbgr",
+      "timestamp": 1795556516589,
+      "fecha": "2026-11-24",
+      "hora": "10:58",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "computador",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795556516589-yjk6",
+      "timestamp": 1795556516589,
+      "fecha": "2026-11-24",
+      "hora": "16:19",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795556516589-8snj",
+      "timestamp": 1795556516589,
+      "fecha": "2026-11-24",
+      "hora": "11:06",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795556516589-wfjt",
+      "timestamp": 1795556516589,
+      "fecha": "2026-11-24",
+      "hora": "18:50",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "tablet",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795556516589-mdwa",
+      "timestamp": 1795556516589,
+      "fecha": "2026-11-24",
+      "hora": "07:45",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "movil",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1795556516589-6q0w",
+      "timestamp": 1795556516589,
+      "fecha": "2026-11-24",
+      "hora": "09:46",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795556516589-5ts4",
+      "timestamp": 1795556516589,
+      "fecha": "2026-11-24",
+      "hora": "20:27",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795556516589-vs2r",
+      "timestamp": 1795556516589,
+      "fecha": "2026-11-24",
+      "hora": "12:54",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795556516589-kjr2",
+      "timestamp": 1795556516589,
+      "fecha": "2026-11-24",
+      "hora": "12:07",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795556516589-blr0",
+      "timestamp": 1795556516589,
+      "fecha": "2026-11-24",
+      "hora": "07:20",
+      "seccion": "Portal Institucional",
+      "dispositivo": "tablet",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795556516589-ojlb",
+      "timestamp": 1795556516589,
+      "fecha": "2026-11-24",
+      "hora": "11:32",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795556516589-7syi",
+      "timestamp": 1795556516589,
+      "fecha": "2026-11-24",
+      "hora": "13:22",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795556516589-ki43",
+      "timestamp": 1795556516589,
+      "fecha": "2026-11-24",
+      "hora": "18:56",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795556516589-lkhe",
+      "timestamp": 1795556516589,
+      "fecha": "2026-11-24",
+      "hora": "07:13",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795556516589-0ep2",
+      "timestamp": 1795556516589,
+      "fecha": "2026-11-24",
+      "hora": "14:17",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795556516589-30sf",
+      "timestamp": 1795556516589,
+      "fecha": "2026-11-24",
+      "hora": "19:07",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795556516589-y9jh",
+      "timestamp": 1795556516589,
+      "fecha": "2026-11-24",
+      "hora": "11:49",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795556516589-k1lw",
+      "timestamp": 1795556516589,
+      "fecha": "2026-11-24",
+      "hora": "15:21",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795556516589-s0dy",
+      "timestamp": 1795556516589,
+      "fecha": "2026-11-24",
+      "hora": "15:59",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795556516589-ge5o",
+      "timestamp": 1795556516589,
+      "fecha": "2026-11-24",
+      "hora": "07:51",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795556516589-4bem",
+      "timestamp": 1795556516589,
+      "fecha": "2026-11-24",
+      "hora": "15:32",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "movil",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1795556516589-wfeo",
+      "timestamp": 1795556516589,
+      "fecha": "2026-11-24",
+      "hora": "11:45",
+      "seccion": "Atención al Ciudadano (PQRS)",
+      "dispositivo": "tablet",
+      "ruta": "/#pqrs"
+    },
+    {
+      "id": "vis-1795556516589-8f97",
+      "timestamp": 1795556516589,
+      "fecha": "2026-11-24",
+      "hora": "13:04",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795556516589-95cr",
+      "timestamp": 1795556516589,
+      "fecha": "2026-11-24",
+      "hora": "16:20",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "movil",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1795556516589-od98",
+      "timestamp": 1795556516589,
+      "fecha": "2026-11-24",
+      "hora": "07:45",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795556516589-fwnf",
+      "timestamp": 1795556516589,
+      "fecha": "2026-11-24",
+      "hora": "13:39",
+      "seccion": "Atención al Ciudadano (PQRS)",
+      "dispositivo": "movil",
+      "ruta": "/#pqrs"
+    },
+    {
+      "id": "vis-1795556516589-2n7l",
+      "timestamp": 1795556516589,
+      "fecha": "2026-11-24",
+      "hora": "07:32",
+      "seccion": "Portal Institucional",
+      "dispositivo": "tablet",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795642916589-wkfz",
+      "timestamp": 1795642916589,
+      "fecha": "2026-11-25",
+      "hora": "11:41",
+      "seccion": "Atención al Ciudadano (PQRS)",
+      "dispositivo": "movil",
+      "ruta": "/#pqrs"
+    },
+    {
+      "id": "vis-1795642916589-b5ii",
+      "timestamp": 1795642916589,
+      "fecha": "2026-11-25",
+      "hora": "14:35",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "computador",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1795642916589-8lgs",
+      "timestamp": 1795642916589,
+      "fecha": "2026-11-25",
+      "hora": "10:08",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "movil",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1795642916589-q99n",
+      "timestamp": 1795642916589,
+      "fecha": "2026-11-25",
+      "hora": "14:37",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795642916589-z0ll",
+      "timestamp": 1795642916589,
+      "fecha": "2026-11-25",
+      "hora": "13:46",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795642916589-u36y",
+      "timestamp": 1795642916589,
+      "fecha": "2026-11-25",
+      "hora": "16:47",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "movil",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1795642916589-ev6q",
+      "timestamp": 1795642916589,
+      "fecha": "2026-11-25",
+      "hora": "19:12",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795642916589-c2o8",
+      "timestamp": 1795642916589,
+      "fecha": "2026-11-25",
+      "hora": "09:14",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795642916589-rp8p",
+      "timestamp": 1795642916589,
+      "fecha": "2026-11-25",
+      "hora": "15:03",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795642916589-yol6",
+      "timestamp": 1795642916589,
+      "fecha": "2026-11-25",
+      "hora": "13:09",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795642916589-umcz",
+      "timestamp": 1795642916589,
+      "fecha": "2026-11-25",
+      "hora": "13:46",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795642916589-8i6x",
+      "timestamp": 1795642916589,
+      "fecha": "2026-11-25",
+      "hora": "15:00",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "movil",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1795642916589-1t69",
+      "timestamp": 1795642916589,
+      "fecha": "2026-11-25",
+      "hora": "09:13",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795642916589-0r4u",
+      "timestamp": 1795642916589,
+      "fecha": "2026-11-25",
+      "hora": "15:47",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795642916589-h31p",
+      "timestamp": 1795642916589,
+      "fecha": "2026-11-25",
+      "hora": "16:46",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795642916589-vbm2",
+      "timestamp": 1795642916589,
+      "fecha": "2026-11-25",
+      "hora": "10:09",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795642916589-s28l",
+      "timestamp": 1795642916589,
+      "fecha": "2026-11-25",
+      "hora": "19:55",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795642916589-wyj3",
+      "timestamp": 1795642916589,
+      "fecha": "2026-11-25",
+      "hora": "13:01",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795642916589-ux5z",
+      "timestamp": 1795642916589,
+      "fecha": "2026-11-25",
+      "hora": "17:52",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795642916589-y6vc",
+      "timestamp": 1795642916589,
+      "fecha": "2026-11-25",
+      "hora": "08:35",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795642916589-59dj",
+      "timestamp": 1795642916589,
+      "fecha": "2026-11-25",
+      "hora": "11:02",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795642916589-ntgt",
+      "timestamp": 1795642916589,
+      "fecha": "2026-11-25",
+      "hora": "08:05",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "computador",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795642916589-epc9",
+      "timestamp": 1795642916589,
+      "fecha": "2026-11-25",
+      "hora": "07:57",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795642916589-zru2",
+      "timestamp": 1795642916589,
+      "fecha": "2026-11-25",
+      "hora": "19:17",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "computador",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795642916589-6ucl",
+      "timestamp": 1795642916589,
+      "fecha": "2026-11-25",
+      "hora": "14:50",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795729316589-b5ib",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "10:00",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "movil",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1795729316589-zn0g",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "09:21",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "movil",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1795729316589-ti8s",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "18:49",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795729316589-vwa2",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "15:46",
+      "seccion": "Atención al Ciudadano (PQRS)",
+      "dispositivo": "movil",
+      "ruta": "/#pqrs"
+    },
+    {
+      "id": "vis-1795729316589-kmfe",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "20:33",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795729316589-e5vj",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "08:49",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795729316589-doy1",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "12:10",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795729316589-gy6w",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "17:15",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795729316589-qp82",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "19:52",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795729316589-0gkj",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "09:07",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "computador",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1795729316589-unem",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "14:19",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795729316589-o7k6",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "15:04",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795729316589-7tf4",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "08:31",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "computador",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1795729316589-m9gb",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "13:52",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795729316589-b7e4",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "07:32",
+      "seccion": "Atención al Ciudadano (PQRS)",
+      "dispositivo": "computador",
+      "ruta": "/#pqrs"
+    },
+    {
+      "id": "vis-1795729316589-a707",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "08:25",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795729316589-6k2e",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "09:00",
+      "seccion": "Atención al Ciudadano (PQRS)",
+      "dispositivo": "computador",
+      "ruta": "/#pqrs"
+    },
+    {
+      "id": "vis-1795729316589-jy8b",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "12:15",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795729316589-l7pk",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "12:47",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "computador",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795729316589-9urn",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "11:54",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795729316589-idyf",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "19:40",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795729316589-x9ay",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "11:59",
+      "seccion": "Atención al Ciudadano (PQRS)",
+      "dispositivo": "movil",
+      "ruta": "/#pqrs"
+    },
+    {
+      "id": "vis-1795729316589-7a07",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "19:03",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "computador",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795729316589-9si7",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "16:26",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795729316589-7eka",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "15:54",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795729316589-ibtn",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "09:13",
+      "seccion": "Portal Institucional",
+      "dispositivo": "tablet",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795729316589-bjwf",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "12:09",
+      "seccion": "Atención al Ciudadano (PQRS)",
+      "dispositivo": "computador",
+      "ruta": "/#pqrs"
+    },
+    {
+      "id": "vis-1795729316589-u4gt",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "10:57",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "computador",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795729316589-f17f",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "19:29",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795729316589-gr1c",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "16:27",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "computador",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795729316589-efd2",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "07:56",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795729316589-o49d",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "09:26",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795729316589-p0ne",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "10:34",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795729316589-vjhi",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "08:01",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795729316589-5b6j",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "13:43",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "computador",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795729316589-yute",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "11:35",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795729316589-6eo9",
+      "timestamp": 1795729316589,
+      "fecha": "2026-11-26",
+      "hora": "08:53",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795815716589-j9j1",
+      "timestamp": 1795815716589,
+      "fecha": "2026-11-27",
+      "hora": "17:02",
+      "seccion": "Atención al Ciudadano (PQRS)",
+      "dispositivo": "movil",
+      "ruta": "/#pqrs"
+    },
+    {
+      "id": "vis-1795815716589-373v",
+      "timestamp": 1795815716589,
+      "fecha": "2026-11-27",
+      "hora": "09:27",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795815716589-nngv",
+      "timestamp": 1795815716589,
+      "fecha": "2026-11-27",
+      "hora": "09:51",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795815716589-bgey",
+      "timestamp": 1795815716589,
+      "fecha": "2026-11-27",
+      "hora": "15:31",
+      "seccion": "Atención al Ciudadano (PQRS)",
+      "dispositivo": "movil",
+      "ruta": "/#pqrs"
+    },
+    {
+      "id": "vis-1795815716589-2d59",
+      "timestamp": 1795815716589,
+      "fecha": "2026-11-27",
+      "hora": "14:34",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795815716589-ildq",
+      "timestamp": 1795815716589,
+      "fecha": "2026-11-27",
+      "hora": "20:49",
+      "seccion": "Portal Institucional",
+      "dispositivo": "tablet",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795815716589-xhm2",
+      "timestamp": 1795815716589,
+      "fecha": "2026-11-27",
+      "hora": "07:06",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "movil",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1795815716589-mscl",
+      "timestamp": 1795815716589,
+      "fecha": "2026-11-27",
+      "hora": "07:03",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795815716589-mri1",
+      "timestamp": 1795815716589,
+      "fecha": "2026-11-27",
+      "hora": "10:30",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "computador",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795815716589-193l",
+      "timestamp": 1795815716589,
+      "fecha": "2026-11-27",
+      "hora": "19:10",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795815716589-21er",
+      "timestamp": 1795815716589,
+      "fecha": "2026-11-27",
+      "hora": "15:46",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795815716589-lnd1",
+      "timestamp": 1795815716589,
+      "fecha": "2026-11-27",
+      "hora": "09:47",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795815716589-5lpj",
+      "timestamp": 1795815716589,
+      "fecha": "2026-11-27",
+      "hora": "15:00",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795815716589-g8m7",
+      "timestamp": 1795815716589,
+      "fecha": "2026-11-27",
+      "hora": "13:09",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795815716589-25mc",
+      "timestamp": 1795815716589,
+      "fecha": "2026-11-27",
+      "hora": "14:07",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "computador",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795815716589-qkd1",
+      "timestamp": 1795815716589,
+      "fecha": "2026-11-27",
+      "hora": "20:56",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "movil",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1795815716589-f5hz",
+      "timestamp": 1795815716589,
+      "fecha": "2026-11-27",
+      "hora": "18:24",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795815716589-z9c7",
+      "timestamp": 1795815716589,
+      "fecha": "2026-11-27",
+      "hora": "17:31",
+      "seccion": "Atención al Ciudadano (PQRS)",
+      "dispositivo": "movil",
+      "ruta": "/#pqrs"
+    },
+    {
+      "id": "vis-1795815716589-u32b",
+      "timestamp": 1795815716589,
+      "fecha": "2026-11-27",
+      "hora": "07:58",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "computador",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795815716589-cfck",
+      "timestamp": 1795815716589,
+      "fecha": "2026-11-27",
+      "hora": "07:10",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "computador",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795815716589-2x6s",
+      "timestamp": 1795815716589,
+      "fecha": "2026-11-27",
+      "hora": "10:36",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795815716589-xqh5",
+      "timestamp": 1795815716589,
+      "fecha": "2026-11-27",
+      "hora": "16:50",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795815716589-02jt",
+      "timestamp": 1795815716589,
+      "fecha": "2026-11-27",
+      "hora": "09:23",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "computador",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795815716589-ymp8",
+      "timestamp": 1795815716589,
+      "fecha": "2026-11-27",
+      "hora": "18:37",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "computador",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795815716589-mkld",
+      "timestamp": 1795815716589,
+      "fecha": "2026-11-27",
+      "hora": "08:48",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795815716589-q0hi",
+      "timestamp": 1795815716589,
+      "fecha": "2026-11-27",
+      "hora": "18:36",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "movil",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1795815716589-qgx5",
+      "timestamp": 1795815716589,
+      "fecha": "2026-11-27",
+      "hora": "14:15",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795815716589-fcpy",
+      "timestamp": 1795815716589,
+      "fecha": "2026-11-27",
+      "hora": "20:22",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795815716589-70zs",
+      "timestamp": 1795815716589,
+      "fecha": "2026-11-27",
+      "hora": "16:04",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "computador",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1795815716589-fac7",
+      "timestamp": 1795815716589,
+      "fecha": "2026-11-27",
+      "hora": "11:58",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "computador",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795815716589-o8y7",
+      "timestamp": 1795815716589,
+      "fecha": "2026-11-27",
+      "hora": "12:33",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795902116589-kg2q",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "14:14",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795902116589-dkg8",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "16:45",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795902116589-whb9",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "16:04",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795902116589-pccp",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "13:29",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795902116589-133o",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "07:14",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795902116589-j85b",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "19:57",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795902116589-5b3o",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "15:49",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795902116589-hasv",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "16:10",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795902116589-s3qm",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "12:07",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795902116589-mllh",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "19:54",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "tablet",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1795902116589-8w1a",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "08:31",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795902116589-ipzm",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "08:09",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "computador",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795902116589-y7nf",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "15:50",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795902116589-ks5d",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "19:42",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795902116589-e6cu",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "18:16",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795902116589-qzkp",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "11:07",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795902116589-y5p7",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "13:41",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "movil",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1795902116589-rc27",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "19:30",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795902116589-uzab",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "16:26",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795902116589-88nv",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "15:22",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795902116589-jups",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "07:37",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795902116589-lfyq",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "13:25",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795902116589-dzk6",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "18:23",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "computador",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795902116589-kstz",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "18:34",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795902116589-un8e",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "18:14",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795902116589-cpx7",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "15:32",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795902116589-8l8s",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "20:40",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795902116589-xprw",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "14:34",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "computador",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1795902116589-7des",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "08:40",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "tablet",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795902116589-cyvy",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "11:11",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795902116589-tcle",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "19:34",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795902116589-fpyv",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "11:53",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795902116589-5r8h",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "10:08",
+      "seccion": "Atención al Ciudadano (PQRS)",
+      "dispositivo": "movil",
+      "ruta": "/#pqrs"
+    },
+    {
+      "id": "vis-1795902116589-srzb",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "11:19",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795902116589-i3ma",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "17:20",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795902116589-o7fo",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "13:49",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795902116589-oeyq",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "18:10",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795902116589-zptc",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "09:06",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795902116589-c46t",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "17:13",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795902116589-hhz7",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "13:58",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795902116589-x79a",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "08:20",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795902116589-fc1w",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "08:10",
+      "seccion": "Atención al Ciudadano (PQRS)",
+      "dispositivo": "computador",
+      "ruta": "/#pqrs"
+    },
+    {
+      "id": "vis-1795902116589-zsux",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "10:07",
+      "seccion": "Consulta de Citas",
+      "dispositivo": "movil",
+      "ruta": "/?vista=consulta"
+    },
+    {
+      "id": "vis-1795902116589-xi5a",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "12:47",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795902116589-ytfm",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "18:08",
+      "seccion": "Portal Institucional",
+      "dispositivo": "tablet",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795902116589-gsjk",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "09:16",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "computador",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795902116589-n9yi",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "12:14",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795902116589-iqy4",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "11:46",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795902116589-8zwe",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "11:07",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795902116589-ml5r",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "14:11",
+      "seccion": "Atención al Ciudadano (PQRS)",
+      "dispositivo": "movil",
+      "ruta": "/#pqrs"
+    },
+    {
+      "id": "vis-1795902116589-6l20",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "11:19",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "tablet",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795902116589-m0cp",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "13:03",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795902116589-3d1y",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "09:31",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795902116589-2e2i",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "13:02",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795902116589-url4",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "10:29",
+      "seccion": "Atención al Ciudadano (PQRS)",
+      "dispositivo": "movil",
+      "ruta": "/#pqrs"
+    },
+    {
+      "id": "vis-1795902116589-f89y",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "08:28",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795902116589-jixp",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "14:00",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
+    },
+    {
+      "id": "vis-1795902116589-ir3t",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "17:43",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795902116589-fytk",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "15:41",
+      "seccion": "Portal Institucional",
+      "dispositivo": "computador",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795902116589-anbg",
+      "timestamp": 1795902116589,
+      "fecha": "2026-11-28",
+      "hora": "13:51",
+      "seccion": "Portal Institucional",
+      "dispositivo": "movil",
+      "ruta": "/"
+    },
+    {
+      "id": "vis-1795911995802-dbnm",
+      "timestamp": 1795911995802,
+      "fecha": "2026-11-29",
+      "hora": "19:26",
+      "seccion": "Agendamiento de Citas Web",
+      "dispositivo": "movil",
+      "ruta": "/?vista=control-citas"
     }
   ]
 }

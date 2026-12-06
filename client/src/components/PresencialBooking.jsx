@@ -11,8 +11,18 @@ import { generarComprobantePDF } from '../utils/pdfGenerator';
 export default function PresencialBooking({ usuarioActual, onOpenLogin }) {
   const [sedes, setSedes] = useState([]);
   const [sedeSeleccionadaId, setSedeSeleccionadaId] = useState('');
+  const [departamentosActivos, setDepartamentosActivos] = useState([]);
   const [especialidades, setEspecialidades] = useState([]);
   const [medicos, setMedicos] = useState([]);
+
+  const obtenerDepsEsp = (esp) => {
+    if (!esp) return [];
+    if (Array.isArray(esp.departamentos)) {
+      return esp.departamentos.map(d => String(d || '').trim()).filter(Boolean);
+    }
+    const dep = String(esp.departamento || '').trim();
+    return dep ? [dep] : [];
+  };
   const [citasDelDia, setCitasDelDia] = useState([]);
 
   // Filtros dedicados para la Agenda en Sede
@@ -65,9 +75,10 @@ export default function PresencialBooking({ usuarioActual, onOpenLogin }) {
   async function inicializar() {
     try {
       setLoading(true);
-      const [sedesRes, espRes] = await Promise.all([
+      const [sedesRes, espRes, depsRes] = await Promise.all([
         api.getSedes(),
-        api.getEspecialidades()
+        api.getEspecialidades(),
+        api.getDepartamentos({ soloActivos: true }).catch(() => ({ data: [] }))
       ]);
       const allSedes = (sedesRes.data || []).filter(s => s.activa);
 
@@ -85,9 +96,12 @@ export default function PresencialBooking({ usuarioActual, onOpenLogin }) {
         setSedeSeleccionadaId('');
       }
 
-      setEspecialidades(espRes.data || []);
-      if (espRes.data && espRes.data.length > 0) {
-        setSelectedEspecialidadId(espRes.data[0].id);
+      setDepartamentosActivos((depsRes.data || []).map(d => d.nombre).filter(Boolean));
+
+      const espsActivas = (espRes.data || []).filter(e => e.activa !== false);
+      setEspecialidades(espsActivas);
+      if (espsActivas.length > 0) {
+        setSelectedEspecialidadId(espsActivas[0].id);
       }
     } catch (err) {
       setError('Error al conectar con el servidor central');
@@ -101,32 +115,43 @@ export default function PresencialBooking({ usuarioActual, onOpenLogin }) {
     if (!sedeSeleccionadaId) return [];
     const sede = sedes.find(s => s.id === sedeSeleccionadaId);
     if (!sede) return [];
-    if (Array.isArray(sede.especialidadesHabilitadas) && sede.especialidadesHabilitadas.length > 0) {
-      return especialidades.filter(esp => sede.especialidadesHabilitadas.includes(esp.id));
-    }
-    return especialidades;
-  }, [sedeSeleccionadaId, sedes, especialidades]);
+    const base = Array.isArray(sede.especialidadesHabilitadas) && sede.especialidadesHabilitadas.length > 0
+      ? especialidades.filter(esp => sede.especialidadesHabilitadas.includes(esp.id))
+      : especialidades;
+    return base.filter(esp => {
+      if (esp.activa === false) return false;
+      const deps = obtenerDepsEsp(esp);
+      if (deps.length === 0) return false;
+      if (departamentosActivos.length > 0) {
+        return deps.some(d => departamentosActivos.includes(d));
+      }
+      return true;
+    });
+  }, [sedeSeleccionadaId, sedes, especialidades, departamentosActivos]);
 
   // Departamentos únicos disponibles en la sede seleccionada
   const departamentosSedeActual = useMemo(() => {
     if (!especialidadesSedeActual || especialidadesSedeActual.length === 0) return [];
     const deps = [];
     especialidadesSedeActual.forEach(esp => {
-      const dep = esp.departamento || 'Medicina general';
-      if (!deps.includes(dep)) {
-        deps.push(dep);
-      }
+      obtenerDepsEsp(esp).forEach(dep => {
+        if (departamentosActivos.length > 0 && !departamentosActivos.includes(dep)) return;
+        if (!deps.includes(dep)) {
+          deps.push(dep);
+        }
+      });
     });
     return deps;
-  }, [especialidadesSedeActual]);
+  }, [especialidadesSedeActual, departamentosActivos]);
 
   // Sincronizar departamento seleccionado
   useEffect(() => {
     if (departamentosSedeActual.length > 0) {
       if (!selectedDepartamento || !departamentosSedeActual.includes(selectedDepartamento)) {
         const espActual = especialidadesSedeActual.find(e => e.id === selectedEspecialidadId);
-        if (espActual && departamentosSedeActual.includes(espActual.departamento)) {
-          setSelectedDepartamento(espActual.departamento);
+        const depCoincidente = obtenerDepsEsp(espActual).find(d => departamentosSedeActual.includes(d));
+        if (depCoincidente) {
+          setSelectedDepartamento(depCoincidente);
         } else {
           setSelectedDepartamento(departamentosSedeActual[0]);
         }
@@ -139,12 +164,12 @@ export default function PresencialBooking({ usuarioActual, onOpenLogin }) {
   // Especialidades del departamento seleccionado
   const especialidadesFiltradasPorDep = useMemo(() => {
     if (!selectedDepartamento) return especialidadesSedeActual;
-    return especialidadesSedeActual.filter(esp => (esp.departamento || 'Medicina general') === selectedDepartamento);
+    return especialidadesSedeActual.filter(esp => obtenerDepsEsp(esp).includes(selectedDepartamento));
   }, [especialidadesSedeActual, selectedDepartamento]);
 
   function handleDepartamentoChange(nuevoDep) {
     setSelectedDepartamento(nuevoDep);
-    const esps = especialidadesSedeActual.filter(e => (e.departamento || 'Medicina general') === nuevoDep);
+    const esps = especialidadesSedeActual.filter(e => obtenerDepsEsp(e).includes(nuevoDep));
     if (esps.length > 0) {
       const valida = esps.some(e => e.id === selectedEspecialidadId);
       if (!valida) {
@@ -264,6 +289,7 @@ export default function PresencialBooking({ usuarioActual, onOpenLogin }) {
     try {
       const res = await api.getMedicos({
         sedeId: sedeSeleccionadaId,
+        ...(selectedDepartamento ? { departamento: selectedDepartamento } : {}),
         ...(selectedEspecialidadId ? { especialidadId: selectedEspecialidadId } : {})
       });
       setMedicos(res.data || []);
@@ -278,12 +304,16 @@ export default function PresencialBooking({ usuarioActual, onOpenLogin }) {
     }
   }
 
-  // Actualizar médicos cuando cambia especialidad
+  // Actualizar médicos cuando cambia especialidad o departamento
   useEffect(() => {
     if (sedeSeleccionadaId && selectedEspecialidadId) {
       cargarMedicosSede();
+    } else {
+      setMedicos([]);
+      setSelectedMedicoId('');
+      setSlotsDisponibles([]);
     }
-  }, [selectedEspecialidadId]);
+  }, [sedeSeleccionadaId, selectedDepartamento, selectedEspecialidadId]);
 
   // Consultar disponibilidad al cambiar médico o fecha
   useEffect(() => {

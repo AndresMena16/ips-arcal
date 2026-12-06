@@ -32,6 +32,18 @@ export const api = {
   updateSede: (id, data) => request(`/sedes/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
   deleteSede: (id, permanente = false) => request(`/sedes/${id}${permanente ? '?permanente=true' : ''}`, { method: 'DELETE' }),
 
+  // Departamentos Clínicos y Servicios Inscritos
+  getDepartamentos: (params = {}) => {
+    const query = new URLSearchParams(params).toString();
+    return request(`/departamentos${query ? `?${query}` : ''}`);
+  },
+  createDepartamento: (data) => request('/departamentos', { method: 'POST', body: JSON.stringify(data) }),
+  updateDepartamento: (id, data) => request(`/departamentos/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  deleteDepartamento: (id, params = {}) => {
+    const query = new URLSearchParams(params).toString();
+    return request(`/departamentos/${id}${query ? `?${query}` : ''}`, { method: 'DELETE' });
+  },
+
   // Las Especialidades
   getEspecialidades: (params = {}) => {
     const query = new URLSearchParams(params).toString();
@@ -93,8 +105,9 @@ export const api = {
   toggleEstadoUsuario: (id) => request(`/usuarios/${id}/toggle-estado`, { method: 'PUT' }),
   deleteUsuario: (id) => request(`/usuarios/${id}`, { method: 'DELETE' }),
 
-  // Métricas
+  // Métricas y Analítica Web
   getMetricas: () => request('/metricas'),
+  registrarVisita: (data) => request('/visitas', { method: 'POST', body: JSON.stringify(data) }),
 
   // Módulo Portal Web: Datos Curiosos
   getDatosCuriosos: (admin = false) => request(`/datos-curiosos${admin ? '?admin=true' : ''}`),

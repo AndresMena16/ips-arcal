@@ -118,7 +118,7 @@ export default function Navbar({ activeTab, setActiveTab, usuarioActual, onOpenL
                     : usuarioActual.rol === 'admin'
                       ? 'Administración General del Sistema'
                       : 'Atención al Cliente & Recepción')
-                  : 'Portal Oficial & Apoyo Diagnóstico'}
+                  : (activeTab === 'portal' ? 'Portal Oficial & Apoyo Diagnóstico' : 'Control de Citas & Admisiones')}
               </div>
               <div style={{ display: 'flex', gap: '0.35rem', marginTop: '2px', alignItems: 'center' }}>
                 <span className="brand-tag">Apoyo Diagnóstico</span>
@@ -133,77 +133,96 @@ export default function Navbar({ activeTab, setActiveTab, usuarioActual, onOpenL
           <nav className="nav-tabs-wrapper" aria-label="Módulos del Sistema">
             {/* VISTA 1: PÚBLICA (PACIENTES / USUARIOS SIN SESIÓN INICIADA) */}
             {!usuarioActual && (
-              <>
-                <button
-                  className={`nav-tab-btn ${activeTab === 'portal' && seccionActiva === 'inicio' ? 'active' : ''}`}
-                  onClick={() => irASeccion('inicio', 'inicio')}
-                  id="tab-inicio"
-                >
-                  <ShieldCheck size={16} />
-                  <span>Inicio</span>
-                </button>
+              activeTab === 'portal' ? (
+                <>
+                  <button
+                    className={`nav-tab-btn ${seccionActiva === 'inicio' ? 'active' : ''}`}
+                    onClick={() => irASeccion('inicio', 'inicio')}
+                    id="tab-inicio"
+                  >
+                    <ShieldCheck size={16} />
+                    <span>Inicio</span>
+                  </button>
 
-                <button
-                  className={`nav-tab-btn ${activeTab === 'portal' && seccionActiva === 'datos-curiosos' ? 'active' : ''}`}
-                  onClick={() => irASeccion('seccion-datos-curiosos', 'datos-curiosos')}
-                  id="tab-datos-curiosos"
-                >
-                  <BookOpen size={16} />
-                  <span>Datos Curiosos</span>
-                </button>
+                  <button
+                    className={`nav-tab-btn ${seccionActiva === 'datos-curiosos' ? 'active' : ''}`}
+                    onClick={() => irASeccion('seccion-datos-curiosos', 'datos-curiosos')}
+                    id="tab-datos-curiosos"
+                  >
+                    <BookOpen size={16} />
+                    <span>Datos Curiosos</span>
+                  </button>
 
-                <button
-                  className={`nav-tab-btn ${activeTab === 'portal' && seccionActiva === 'galeria' ? 'active' : ''}`}
-                  onClick={() => irASeccion('seccion-galeria', 'galeria')}
-                  id="tab-galeria"
-                >
-                  <ImageIcon size={16} />
-                  <span>Galería Multimedia</span>
-                </button>
+                  <button
+                    className={`nav-tab-btn ${seccionActiva === 'galeria' ? 'active' : ''}`}
+                    onClick={() => irASeccion('seccion-galeria', 'galeria')}
+                    id="tab-galeria"
+                  >
+                    <ImageIcon size={16} />
+                    <span>Galería Multimedia</span>
+                  </button>
 
-                <button
-                  className={`nav-tab-btn ${activeTab === 'portal' && seccionActiva === 'pqrs' ? 'active' : ''}`}
-                  onClick={() => irASeccion('seccion-pqrs', 'pqrs')}
-                  id="tab-pqrs"
-                >
-                  <FileText size={16} />
-                  <span>PQRS</span>
-                </button>
+                  <button
+                    className={`nav-tab-btn ${seccionActiva === 'pqrs' ? 'active' : ''}`}
+                    onClick={() => irASeccion('seccion-pqrs', 'pqrs')}
+                    id="tab-pqrs"
+                  >
+                    <FileText size={16} />
+                    <span>PQRS</span>
+                  </button>
 
-                <a
-                  href="?vista=control-citas"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-primary"
-                  style={{
-                    background: activeTab === 'web'
-                      ? 'linear-gradient(135deg, var(--brand-green-hover) 0%, var(--brand-green-dark) 100%)'
-                      : 'linear-gradient(135deg, var(--brand-green) 0%, var(--brand-green-hover) 100%)',
-                    color: '#0B2233',
-                    fontWeight: 800,
-                    fontSize: '0.82rem',
-                    padding: '0.45rem 1.1rem',
-                    borderRadius: '10px',
-                    boxShadow: activeTab === 'web'
-                      ? '0 0 0 2px #FFFFFF, 0 0 0 4px var(--brand-green)'
-                      : '0 4px 12px rgba(153, 200, 93, 0.35)',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.45rem',
-                    border: 'none',
-                    cursor: 'pointer',
-                    marginLeft: '0.4rem',
-                    whiteSpace: 'nowrap',
-                    textDecoration: 'none'
-                  }}
-                  id="btn-ir-control-citas-navbar"
-                  title="Abrir Control de Citas en una nueva pestaña"
-                >
-                  <Calendar size={15} />
-                  <span>Ir al Control de Citas</span>
-                  <ExternalLink size={12} />
-                </a>
-              </>
+                  <a
+                    href="?vista=control-citas"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary"
+                    style={{
+                      background: 'linear-gradient(135deg, var(--brand-green) 0%, var(--brand-green-hover) 100%)',
+                      color: '#0B2233',
+                      fontWeight: 800,
+                      fontSize: '0.82rem',
+                      padding: '0.45rem 1.1rem',
+                      borderRadius: '10px',
+                      boxShadow: '0 4px 12px rgba(153, 200, 93, 0.35)',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.45rem',
+                      border: 'none',
+                      cursor: 'pointer',
+                      marginLeft: '0.4rem',
+                      whiteSpace: 'nowrap',
+                      textDecoration: 'none'
+                    }}
+                    id="btn-ir-control-citas-navbar"
+                    title="Abrir Control de Citas en una nueva pestaña"
+                  >
+                    <Calendar size={15} />
+                    <span>Ir al Control de Citas</span>
+                    <ExternalLink size={12} />
+                  </a>
+                </>
+              ) : (
+                /* En Control de Citas / Panel: desaparece inicio, datos curiosos, galería, pqrs y ver portal web */
+                <>
+                  <button
+                    className={`nav-tab-btn ${activeTab === 'web' ? 'active' : ''}`}
+                    onClick={() => setActiveTab('web')}
+                    id="tab-control-citas-web"
+                  >
+                    <Calendar size={16} />
+                    <span>Control de Citas</span>
+                  </button>
+
+                  <button
+                    className={`nav-tab-btn ${activeTab === 'consulta' ? 'active' : ''}`}
+                    onClick={() => setActiveTab('consulta')}
+                    id="tab-consultar-cita-web"
+                  >
+                    <Search size={16} />
+                    <span>Consultar Citas</span>
+                  </button>
+                </>
+              )
             )}
 
             {/* VISTA 2: AGENTE DE ATENCIÓN AL CLIENTE */}
@@ -236,19 +255,14 @@ export default function Navbar({ activeTab, setActiveTab, usuarioActual, onOpenL
                   <span>Ver Portal Web</span>
                 </button>
 
-                <a
-                  href="?vista=control-citas"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
                   className={`nav-tab-btn ${activeTab === 'web' ? 'active' : ''}`}
-                  style={{ textDecoration: 'none' }}
+                  onClick={() => setActiveTab('web')}
                   id="tab-web-agente"
-                  title="Abrir Control de Citas en una nueva pestaña"
                 >
                   <Calendar size={16} />
                   <span>Control de Citas</span>
-                  <ExternalLink size={12} />
-                </a>
+                </button>
               </>
             )}
 
@@ -283,19 +297,14 @@ export default function Navbar({ activeTab, setActiveTab, usuarioActual, onOpenL
                   <span>Ver Portal Web</span>
                 </button>
 
-                <a
-                  href="?vista=control-citas"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
                   className={`nav-tab-btn ${activeTab === 'web' ? 'active' : ''}`}
-                  style={{ textDecoration: 'none' }}
+                  onClick={() => setActiveTab('web')}
                   id="tab-web-admin"
-                  title="Abrir Control de Citas en una nueva pestaña"
                 >
                   <Calendar size={16} />
                   <span>Control de Citas</span>
-                  <ExternalLink size={12} />
-                </a>
+                </button>
 
                 <button
                   className={`nav-tab-btn ${activeTab === 'consulta' ? 'active' : ''}`}
@@ -312,23 +321,25 @@ export default function Navbar({ activeTab, setActiveTab, usuarioActual, onOpenL
           {/* Bloque de Sesión / Botón Login */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
             {!usuarioActual ? (
-              <button
-                className="btn btn-secondary"
-                style={{
-                  background: 'rgba(255, 255, 255, 0.95)',
-                  border: '1.5px solid var(--brand-cyan)',
-                  color: 'var(--brand-cyan-dark)',
-                  fontWeight: 800,
-                  fontSize: '0.8rem',
-                  padding: '0.5rem 0.9rem',
-                  boxShadow: 'var(--shadow-sm)'
-                }}
-                onClick={onOpenLogin}
-                id="btn-login-colaboradores"
-              >
-                <LogIn size={15} color="var(--brand-cyan)" />
-                <span>Acceso Empleados</span>
-              </button>
+              activeTab !== 'portal' ? (
+                <button
+                  className="btn btn-secondary"
+                  style={{
+                    background: 'rgba(255, 255, 255, 0.95)',
+                    border: '1.5px solid var(--brand-cyan)',
+                    color: 'var(--brand-cyan-dark)',
+                    fontWeight: 800,
+                    fontSize: '0.8rem',
+                    padding: '0.5rem 0.9rem',
+                    boxShadow: 'var(--shadow-sm)'
+                  }}
+                  onClick={onOpenLogin}
+                  id="btn-login-colaboradores"
+                >
+                  <LogIn size={15} color="var(--brand-cyan)" />
+                  <span>Acceso Empleados</span>
+                </button>
+              ) : null
             ) : (
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
                 <div style={{

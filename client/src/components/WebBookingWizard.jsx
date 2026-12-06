@@ -61,10 +61,20 @@ export default function WebBookingWizard({ onVerInstitucional }) {
 
   // Catálogos
   const [sedes, setSedes] = useState([]);
+  const [departamentosActivos, setDepartamentosActivos] = useState([]);
   const [especialidades, setEspecialidades] = useState([]);
   const [medicosDisponibles, setMedicosDisponibles] = useState([]);
   const [slotsDisponibles, setSlotsDisponibles] = useState([]);
   const [loadingSlots, setLoadingSlots] = useState(false);
+
+  const obtenerDepsEsp = (esp) => {
+    if (!esp) return [];
+    if (Array.isArray(esp.departamentos)) {
+      return esp.departamentos.map(d => String(d || '').trim()).filter(Boolean);
+    }
+    const dep = String(esp.departamento || '').trim();
+    return dep ? [dep] : [];
+  };
 
   // Selección del Wizard
   const [selectedSedeId, setSelectedSedeId] = useState('');
@@ -103,18 +113,23 @@ export default function WebBookingWizard({ onVerInstitucional }) {
   async function cargarCatalogos() {
     try {
       setLoading(true);
-      const [sedesRes, espRes] = await Promise.all([
+      const [sedesRes, espRes, depsRes] = await Promise.all([
         api.getSedes(),
-        api.getEspecialidades()
+        api.getEspecialidades(),
+        api.getDepartamentos({ soloActivos: true }).catch(() => ({ data: [] }))
       ]);
       const sedesActivas = (sedesRes.data || []).filter(s => s.activa);
       setSedes(sedesActivas);
       if (sedesActivas.length > 0) {
         setSelectedSedeId(sedesActivas[0].id);
       }
-      setEspecialidades(espRes.data || []);
-      if (espRes.data && espRes.data.length > 0) {
-        setSelectedEspecialidadId(espRes.data[0].id);
+      const depsAct = (depsRes.data || []).map(d => d.nombre).filter(Boolean);
+      setDepartamentosActivos(depsAct);
+
+      const espsActivas = (espRes.data || []).filter(e => e.activa !== false);
+      setEspecialidades(espsActivas);
+      if (espsActivas.length > 0) {
+        setSelectedEspecialidadId(espsActivas[0].id);
       }
     } catch (err) {
       setError('No fue posible cargar las sedes y especialidades. Verifique el servidor.');
@@ -128,32 +143,44 @@ export default function WebBookingWizard({ onVerInstitucional }) {
     if (!selectedSedeId) return [];
     const sede = sedes.find(s => s.id === selectedSedeId);
     if (!sede) return [];
-    if (Array.isArray(sede.especialidadesHabilitadas) && sede.especialidadesHabilitadas.length > 0) {
-      return especialidades.filter(esp => sede.especialidadesHabilitadas.includes(esp.id));
-    }
-    return especialidades;
-  }, [selectedSedeId, sedes, especialidades]);
+    const base = Array.isArray(sede.especialidadesHabilitadas) && sede.especialidadesHabilitadas.length > 0
+      ? especialidades.filter(esp => sede.especialidadesHabilitadas.includes(esp.id))
+      : especialidades;
+    return base.filter(esp => {
+      if (esp.activa === false) return false;
+      const deps = obtenerDepsEsp(esp);
+      if (deps.length === 0) return false;
+      if (departamentosActivos.length > 0) {
+        return deps.some(d => departamentosActivos.includes(d));
+      }
+      return true;
+    });
+  }, [selectedSedeId, sedes, especialidades, departamentosActivos]);
 
   // Departamentos únicos disponibles en la sede seleccionada
   const departamentosDisponibles = useMemo(() => {
     if (!especialidadesDeLaSede || especialidadesDeLaSede.length === 0) return [];
     const deps = [];
     especialidadesDeLaSede.forEach(esp => {
-      const dep = esp.departamento || 'Medicina General';
-      if (!deps.includes(dep)) {
-        deps.push(dep);
-      }
+      obtenerDepsEsp(esp).forEach(dep => {
+        if (departamentosActivos.length > 0 && !departamentosActivos.includes(dep)) return;
+        if (!deps.includes(dep)) {
+          deps.push(dep);
+        }
+      });
     });
     return deps;
-  }, [especialidadesDeLaSede]);
+  }, [especialidadesDeLaSede, departamentosActivos]);
 
   // Sincronizar departamento seleccionado
   useEffect(() => {
     if (departamentosDisponibles.length > 0) {
       if (!selectedDepartamento || !departamentosDisponibles.includes(selectedDepartamento)) {
         const espActual = especialidadesDeLaSede.find(e => e.id === selectedEspecialidadId);
-        if (espActual && departamentosDisponibles.includes(espActual.departamento)) {
-          setSelectedDepartamento(espActual.departamento);
+        const depsEspActual = obtenerDepsEsp(espActual);
+        const depCoincidente = depsEspActual.find(d => departamentosDisponibles.includes(d));
+        if (depCoincidente) {
+          setSelectedDepartamento(depCoincidente);
         } else {
           setSelectedDepartamento(departamentosDisponibles[0]);
         }
@@ -166,8 +193,20 @@ export default function WebBookingWizard({ onVerInstitucional }) {
   // Especialidades filtradas por el departamento seleccionado
   const especialidadesFiltradasPorDepartamento = useMemo(() => {
     if (!selectedDepartamento) return especialidadesDeLaSede;
-    return especialidadesDeLaSede.filter(esp => (esp.departamento || 'Medicina General') === selectedDepartamento);
+    return especialidadesDeLaSede.filter(esp => obtenerDepsEsp(esp).includes(selectedDepartamento));
   }, [especialidadesDeLaSede, selectedDepartamento]);
+
+  // Sincronizar especialidad seleccionada al cambiar departamento o sede
+  useEffect(() => {
+    if (especialidadesFiltradasPorDepartamento.length > 0) {
+      const sigueValida = especialidadesFiltradasPorDepartamento.some(e => e.id === selectedEspecialidadId);
+      if (!sigueValida) {
+        setSelectedEspecialidadId(especialidadesFiltradasPorDepartamento[0].id);
+      }
+    } else {
+      setSelectedEspecialidadId('');
+    }
+  }, [especialidadesFiltradasPorDepartamento, selectedEspecialidadId]);
 
   // Especialidad seleccionada actualmente
   const especialidadSeleccionada = useMemo(() => {
@@ -203,7 +242,7 @@ export default function WebBookingWizard({ onVerInstitucional }) {
   // Manejar cambio de departamento (Nivel 1 del select anidado)
   function handleDepartamentoChange(nuevoDep) {
     setSelectedDepartamento(nuevoDep);
-    const esps = especialidadesDeLaSede.filter(e => (e.departamento || 'Medicina General') === nuevoDep);
+    const esps = especialidadesDeLaSede.filter(e => obtenerDepsEsp(e).includes(nuevoDep));
     if (esps.length > 0) {
       const sigueValida = esps.some(e => e.id === selectedEspecialidadId);
       if (!sigueValida) {
@@ -218,23 +257,29 @@ export default function WebBookingWizard({ onVerInstitucional }) {
   function handleEspecialidadChange(espId) {
     setSelectedEspecialidadId(espId);
     const esp = especialidadesDeLaSede.find(e => e.id === espId);
-    if (esp && esp.departamento && esp.departamento !== selectedDepartamento) {
-      setSelectedDepartamento(esp.departamento);
+    const deps = obtenerDepsEsp(esp);
+    if (deps.length > 0 && !deps.includes(selectedDepartamento)) {
+      setSelectedDepartamento(deps[0]);
     }
   }
 
-  // Filtrar médicos según Sede y Especialidad seleccionadas
+  // Filtrar médicos según Sede, Departamento y Especialidad seleccionadas
   useEffect(() => {
     if (selectedSedeId && selectedEspecialidadId) {
       cargarMedicos();
+    } else {
+      setMedicosDisponibles([]);
+      setSelectedMedicoId('');
+      setSlotsDisponibles([]);
     }
-  }, [selectedSedeId, selectedEspecialidadId]);
+  }, [selectedSedeId, selectedDepartamento, selectedEspecialidadId]);
 
   async function cargarMedicos() {
     try {
       const res = await api.getMedicos({
         sedeId: selectedSedeId,
-        especialidadId: selectedEspecialidadId
+        especialidadId: selectedEspecialidadId,
+        ...(selectedDepartamento ? { departamento: selectedDepartamento } : {})
       });
       const medicos = res.data || [];
       setMedicosDisponibles(medicos);
@@ -390,11 +435,11 @@ export default function WebBookingWizard({ onVerInstitucional }) {
           </div>
         </div>
 
-        <div style={{ textAlign: 'center', zIndex: 2, background: 'rgba(255,255,255,0.08)', padding: '1.4rem 1.6rem', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.15)', minWidth: '240px' }}>
+        <div style={{ textAlign: 'center', zIndex: 2, background: 'rgba(255, 255, 255, 0.95)', padding: '1.4rem 1.6rem', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.15)', minWidth: '240px' }}>
           <div style={{ background: '#FFFFFF', padding: '6px 14px', borderRadius: '10px', display: 'inline-block', marginBottom: '0.8rem', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}>
             <img src="/arcal-logo.png" alt="ARCAL IPS" style={{ height: '36px', width: 'auto', display: 'block' }} />
           </div>
-          <div style={{ fontSize: '0.75rem', color: '#CBD5E1', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Central de Atención</div>
+          <div style={{ fontSize: '0.75rem', color: '#000000ff', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Central de Atención</div>
           <div style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--brand-green)', margin: '0.2rem 0' }}>(604) 604-8956</div>
           <div style={{ fontSize: '0.75rem', color: 'var(--brand-cyan)' }}>WhatsApp: +57 310 854 9210</div>
           <div style={{ marginTop: '0.7rem', fontSize: '0.72rem', color: '#A3E635', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.3rem' }}>
@@ -577,7 +622,7 @@ export default function WebBookingWizard({ onVerInstitucional }) {
                     <option value="">Sin departamentos disponibles</option>
                   ) : (
                     departamentosDisponibles.map(dep => {
-                      const count = especialidadesDeLaSede.filter(e => (e.departamento || 'Medicina General') === dep).length;
+                      const count = especialidadesDeLaSede.filter(e => obtenerDepsEsp(e).includes(dep)).length;
                       return (
                         <option key={dep} value={dep}>
                           {dep} ({count} {count === 1 ? 'servicio' : 'servicios'})
@@ -1224,7 +1269,7 @@ export default function WebBookingWizard({ onVerInstitucional }) {
               <span className="badge badge-confirmada">Confirmada</span>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1.2rem', fontSize: '0.9rem' }}>
+            <div className="form-grid-2col" style={{ gap: '1.2rem', fontSize: '0.9rem' }}>
               <div>
                 <span style={{ fontSize: '0.75rem', color: '#64748B' }}>Paciente & Aseguradora:</span>
                 <div style={{ fontWeight: 700, color: '#0F172A' }}>

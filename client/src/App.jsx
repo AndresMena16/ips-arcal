@@ -41,6 +41,7 @@ export default function App() {
 
   function setActiveTab(nuevoTab) {
     setActiveTabState(nuevoTab);
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     try {
       const url = new URL(window.location.href);
       if (nuevoTab === 'web') {
@@ -50,6 +51,7 @@ export default function App() {
       } else {
         url.searchParams.delete('vista');
       }
+      url.hash = '';
       window.history.replaceState({}, '', url.toString());
     } catch { }
   }
@@ -72,9 +74,70 @@ export default function App() {
     }
   }
 
+  // Control estricto de inicio de página: limpiar hash residual y evitar saltos involuntarios
+  useEffect(() => {
+    try {
+      if (window.location.hash) {
+        const cleanUrl = window.location.pathname + window.location.search;
+        window.history.replaceState(null, '', cleanUrl);
+      }
+      if ('scrollRestoration' in window.history) {
+        window.history.scrollRestoration = 'manual';
+      }
+    } catch { }
+
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, []);
+
   useEffect(() => {
     cargarSedesFooter();
   }, [activeTab]);
+
+  // Registro automático de visitas web para analíticas institucionales
+  useEffect(() => {
+    // Si es un usuario administrativo autenticado navegando el panel, evitamos contar como visita de paciente
+    if (usuarioActual && (usuarioActual.rol === 'admin' || usuarioActual.rol === 'superadmin') && activeTab === 'admin') {
+      return;
+    }
+
+    try {
+      const seccionNombres = {
+        portal: 'Portal Institucional',
+        institucional: 'Portal Institucional',
+        web: 'Agendamiento de Citas Web',
+        consulta: 'Consulta de Citas',
+        presencial: 'Módulo Presencial Taquilla'
+      };
+
+      const nombreSeccion = seccionNombres[activeTab] || 'Portal Institucional';
+      const storageKey = `ips_visit_log_${activeTab}`;
+      const ultimoRegistro = sessionStorage.getItem(storageKey);
+      const ahora = Date.now();
+
+      // Ventana de control de 15 minutos por sección para evitar spam o conteos duplicados al refrescar
+      if (!ultimoRegistro || (ahora - Number(ultimoRegistro) > 15 * 60 * 1000)) {
+        sessionStorage.setItem(storageKey, String(ahora));
+
+        // Detección de dispositivo precisa
+        const isMobileScreen = window.innerWidth <= 768;
+        const ua = (navigator.userAgent || '').toLowerCase();
+        let dispositivo = 'computador';
+        if (/tablet|ipad/i.test(ua)) {
+          dispositivo = 'tablet';
+        } else if (isMobileScreen || /mobile|iphone|android|phone/i.test(ua)) {
+          dispositivo = 'movil';
+        }
+
+        api.registrarVisita({
+          seccion: nombreSeccion,
+          dispositivo,
+          path: window.location.pathname + window.location.search
+        }).catch(() => {
+          // Registro silencioso en segundo plano sin interrumpir experiencia de usuario
+        });
+      }
+    } catch { }
+  }, [activeTab, usuarioActual]);
 
   function handleLoginSuccess(user) {
     setUsuarioActual(user);
@@ -198,17 +261,28 @@ export default function App() {
               }}>
                 Habilitación MinSalud: 0500109842-01
               </span>
-              <span style={{
-                background: 'rgba(54, 176, 193, 0.15)',
-                border: '1px solid rgba(54, 176, 193, 0.3)',
-                color: 'var(--brand-cyan)',
-                fontSize: '0.72rem',
-                fontWeight: 700,
-                padding: '0.22rem 0.65rem',
-                borderRadius: '6px'
-              }}>
-                Vigilado Supersalud
-              </span>
+              <a
+                href="https://www.supersalud.gov.co/es-co/Paginas/Home.aspx"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Ir al portal oficial de la Superintendencia Nacional de Salud (Supersalud)"
+                style={{
+                  background: 'rgba(54, 176, 193, 0.15)',
+                  border: '1px solid rgba(54, 176, 193, 0.3)',
+                  color: 'var(--brand-cyan)',
+                  fontSize: '0.72rem',
+                  fontWeight: 700,
+                  padding: '0.22rem 0.65rem',
+                  borderRadius: '6px',
+                  textDecoration: 'none',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.3rem'
+                }}
+              >
+                <span>Vigilado Supersalud</span>
+                <ExternalLink size={11} />
+              </a>
             </div>
           </div>
         </div>
@@ -272,6 +346,26 @@ export default function App() {
                 Horario General: Lunes a Viernes 7:00 AM - 5:00 PM | Sábados 8:00 AM - 1:00 PM
               </div>
             </div>
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ fontSize: '0.72rem', color: '#CBD5E1', marginBottom: '0.45rem', fontWeight: 600, letterSpacing: '0.4px', textTransform: 'uppercase' }}>
+              Entidad Vigilada
+            </div>
+            <a
+              href="https://www.supersalud.gov.co/es-co/Paginas/Home.aspx"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="supersalud-logo-link"
+              title="Superintendencia Nacional de Salud — Ir al portal oficial"
+              aria-label="Superintendencia Nacional de Salud — Ir al portal oficial de Supersalud"
+            >
+              <img
+                src="/supersalud-logo.png"
+                alt="Supersalud — Superintendencia Nacional de Salud"
+                style={{ height: '48px', width: 'auto', display: 'block', objectFit: 'contain' }}
+              />
+            </a>
           </div>
         </div>
 

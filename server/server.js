@@ -257,6 +257,359 @@ app.delete('/api/sedes/:id', (req, res) => {
 });
 
 // ==========================================
+// DEPARTAMENTOS CLÍNICOS & SERVICIOS INSCRITOS
+// ==========================================
+function obtenerDepartamentosDeEspecialidad(esp) {
+  if (!esp) return [];
+  if (Array.isArray(esp.departamentos)) {
+    return [...new Set(esp.departamentos.map(d => String(d || '').trim()).filter(Boolean))];
+  }
+  const dep = String(esp.departamento || '').trim();
+  return dep ? [dep] : [];
+}
+
+function normalizarEspecialidadRespuesta(esp) {
+  if (!esp) return esp;
+  const depts = obtenerDepartamentosDeEspecialidad(esp);
+  return {
+    ...esp,
+    departamentos: depts,
+    departamento: depts[0] || ''
+  };
+}
+
+function generarIdDepartamento(nombre) {
+  const slug = String(nombre || 'departamento')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '')
+    .substring(0, 32);
+  return `dep-${slug || 'area'}-${uuidv4().substring(0, 6)}`;
+}
+
+function asegurarDepartamentosEnDb(currentDb) {
+  let cambio = false;
+  if (!Array.isArray(currentDb.departamentos)) {
+    currentDb.departamentos = [];
+    cambio = true;
+  }
+
+  // Recolectar departamentos realmente usados por especialidades y médicos
+  const nombresDescubiertos = [];
+  (currentDb.especialidades || []).forEach(esp => {
+    obtenerDepartamentosDeEspecialidad(esp).forEach(depNom => {
+      if (!nombresDescubiertos.includes(depNom)) {
+        nombresDescubiertos.push(depNom);
+      }
+    });
+  });
+  (currentDb.medicos || []).forEach(med => {
+    const depNom = String(med.departamento || '').trim();
+    if (depNom && !nombresDescubiertos.includes(depNom)) {
+      nombresDescubiertos.push(depNom);
+    }
+  });
+  const descubiertosLower = new Set(nombresDescubiertos.map(n => n.toLowerCase()));
+
+  // Limpiar entradas heredadas (strings antiguos sin estructura { id, nombre, activo }) y deduplicar
+  const normalizados = [];
+  const nombresExistentes = new Set();
+
+  currentDb.departamentos.forEach(item => {
+    if (typeof item === 'string') {
+      cambio = true;
+      const nom = item.trim();
+      const key = nom.toLowerCase();
+      // Solo conservar strings antiguos si realmente están referenciados por servicios o médicos
+      if (nom && descubiertosLower.has(key) && !nombresExistentes.has(key)) {
+        normalizados.push({
+          id: generarIdDepartamento(nom),
+          nombre: nom,
+          activo: true
+        });
+        nombresExistentes.add(key);
+      }
+      return;
+    }
+
+    if (item && typeof item === 'object' && typeof item.nombre === 'string') {
+      const nom = item.nombre.trim();
+      const key = nom.toLowerCase();
+      if (nom && !nombresExistentes.has(key)) {
+        const idValido = item.id ? String(item.id) : generarIdDepartamento(nom);
+        if (idValido !== item.id || nom !== item.nombre) cambio = true;
+        normalizados.push({
+          id: idValido,
+          nombre: nom,
+          activo: item.activo !== false
+        });
+        nombresExistentes.add(key);
+      } else {
+        cambio = true;
+      }
+      return;
+    }
+
+    cambio = true;
+  });
+
+  nombresDescubiertos.forEach(depNom => {
+    const key = depNom.toLowerCase();
+    if (!nombresExistentes.has(key)) {
+      normalizados.push({
+        id: generarIdDepartamento(depNom),
+        nombre: depNom,
+        activo: true
+      });
+      nombresExistentes.add(key);
+      cambio = true;
+    }
+  });
+
+  if (cambio) {
+    currentDb.departamentos = normalizados;
+  }
+
+  return cambio;
+}
+
+function enriquecerDepartamento(dep, currentDb) {
+  const nombreDep = typeof dep === 'string' ? dep.trim() : String(dep?.nombre || '').trim();
+  const servicios = (currentDb.especialidades || []).filter(e =>
+    obtenerDepartamentosDeEspecialidad(e).includes(nombreDep)
+  );
+  const medicosDepto = (currentDb.medicos || []).filter(m => m.departamento === nombreDep);
+  return {
+    id: (dep && typeof dep === 'object' && dep.id) ? dep.id : generarIdDepartamento(nombreDep),
+    nombre: nombreDep,
+    activo: (dep && typeof dep === 'object') ? dep.activo !== false : true,
+    serviciosIds: servicios.map(s => s.id),
+    totalServicios: servicios.length,
+    totalServiciosActivos: servicios.filter(s => s.activa !== false).length,
+    totalMedicos: medicosDepto.length,
+    totalMedicosActivos: medicosDepto.filter(m => m.activo !== false).length
+  };
+}
+
+function sincronizarSedesParaDepartamento(nombreDepartamento, serviciosIds, currentDb) {
+  if (!nombreDepartamento || !Array.isArray(serviciosIds) || serviciosIds.length === 0) return;
+  const sedesConMedicos = new Set(
+    (currentDb.medicos || [])
+      .filter(m => m.departamento === nombreDepartamento && m.activo !== false && m.sedeId)
+      .map(m => m.sedeId)
+  );
+  (currentDb.sedes || []).forEach(sede => {
+    if (sedesConMedicos.has(sede.id)) {
+      if (!Array.isArray(sede.especialidadesHabilitadas)) {
+        sede.especialidadesHabilitadas = [];
+      }
+      serviciosIds.forEach(espId => {
+        if (!sede.especialidadesHabilitadas.includes(espId)) {
+          sede.especialidadesHabilitadas.push(espId);
+        }
+      });
+    }
+  });
+}
+
+app.get('/api/departamentos', (req, res) => {
+  const currentDb = db.get();
+  const cambio = asegurarDepartamentosEnDb(currentDb);
+  if (cambio) {
+    db.save(currentDb);
+  }
+
+  let lista = currentDb.departamentos.map(d => enriquecerDepartamento(d, currentDb));
+  if (req.query.soloActivos === 'true') {
+    lista = lista.filter(d => d.activo !== false);
+  }
+  lista.sort((a, b) => String(a.nombre || '').localeCompare(String(b.nombre || ''), 'es'));
+
+  res.json({ success: true, data: lista });
+});
+
+app.post('/api/departamentos', (req, res) => {
+  const currentDb = db.get();
+  asegurarDepartamentosEnDb(currentDb);
+
+  const { nombre, activo, serviciosIds, moverServicios } = req.body;
+  const nombreLimpio = String(nombre || '').trim();
+
+  if (!nombreLimpio) {
+    return res.status(400).json({ success: false, error: "El nombre del departamento es obligatorio" });
+  }
+
+  const duplicado = currentDb.departamentos.find(
+    d => String(d.nombre || '').trim().toLowerCase() === nombreLimpio.toLowerCase()
+  );
+  if (duplicado) {
+    return res.status(400).json({ success: false, error: `Ya existe un departamento llamado "${duplicado.nombre}".` });
+  }
+
+  const nuevoDepartamento = {
+    id: generarIdDepartamento(nombreLimpio),
+    nombre: nombreLimpio,
+    activo: activo !== false
+  };
+
+  currentDb.departamentos.push(nuevoDepartamento);
+
+  const idsServicios = Array.isArray(serviciosIds) ? [...new Set(serviciosIds.filter(Boolean))] : [];
+  if (idsServicios.length > 0) {
+    (currentDb.especialidades || []).forEach(esp => {
+      if (idsServicios.includes(esp.id)) {
+        let depts = obtenerDepartamentosDeEspecialidad(esp);
+        if (moverServicios === true) {
+          depts = [nombreLimpio];
+        } else if (!depts.includes(nombreLimpio)) {
+          depts.push(nombreLimpio);
+        }
+        esp.departamentos = depts;
+        esp.departamento = depts[0] || '';
+      }
+    });
+    sincronizarSedesParaDepartamento(nombreLimpio, idsServicios, currentDb);
+  }
+
+  currentDb.historialAuditoria.push({
+    id: `log-${Date.now()}`,
+    fecha: new Date().toISOString(),
+    accion: "CREAR_DEPARTAMENTO",
+    descripcion: `Departamento creado: ${nombreLimpio} con ${idsServicios.length} servicio(s) inscrito(s).`
+  });
+
+  db.save(currentDb);
+  res.status(201).json({
+    success: true,
+    data: enriquecerDepartamento(nuevoDepartamento, currentDb)
+  });
+});
+
+app.put('/api/departamentos/:id', (req, res) => {
+  const currentDb = db.get();
+  asegurarDepartamentosEnDb(currentDb);
+
+  const { id } = req.params;
+  const index = currentDb.departamentos.findIndex(d => d.id === id);
+  if (index === -1) {
+    return res.status(404).json({ success: false, error: "Departamento no encontrado" });
+  }
+
+  const depPrevio = currentDb.departamentos[index];
+  const nombreAnterior = depPrevio.nombre;
+  const nombreNuevo = req.body.nombre !== undefined ? String(req.body.nombre || '').trim() : nombreAnterior;
+
+  if (!nombreNuevo) {
+    return res.status(400).json({ success: false, error: "El nombre del departamento no puede estar vacío" });
+  }
+
+  const duplicado = currentDb.departamentos.find(
+    (d, i) => i !== index && String(d.nombre || '').trim().toLowerCase() === nombreNuevo.toLowerCase()
+  );
+  if (duplicado) {
+    return res.status(400).json({ success: false, error: `Ya existe otro departamento llamado "${duplicado.nombre}".` });
+  }
+
+  currentDb.departamentos[index] = {
+    ...depPrevio,
+    nombre: nombreNuevo,
+    activo: req.body.activo !== undefined ? Boolean(req.body.activo) : depPrevio.activo !== false
+  };
+
+  // Si se renombró el departamento, actualizar referencias en médicos y especialidades
+  if (nombreNuevo !== nombreAnterior) {
+    (currentDb.medicos || []).forEach(med => {
+      if (med.departamento === nombreAnterior) {
+        med.departamento = nombreNuevo;
+      }
+    });
+    (currentDb.especialidades || []).forEach(esp => {
+      const depts = obtenerDepartamentosDeEspecialidad(esp).map(d => (d === nombreAnterior ? nombreNuevo : d));
+      const uniqueDepts = [...new Set(depts)];
+      esp.departamentos = uniqueDepts;
+      esp.departamento = uniqueDepts[0] || '';
+    });
+  }
+
+  // Si se enviaron los servicios inscritos del departamento, actualizarlos (poner / quitar)
+  if (Array.isArray(req.body.serviciosIds)) {
+    const idsSeleccionados = new Set(req.body.serviciosIds.filter(Boolean));
+    const moverServicios = req.body.moverServicios === true;
+
+    (currentDb.especialidades || []).forEach(esp => {
+      let depts = obtenerDepartamentosDeEspecialidad(esp);
+      if (idsSeleccionados.has(esp.id)) {
+        if (moverServicios) {
+          depts = [nombreNuevo];
+        } else if (!depts.includes(nombreNuevo)) {
+          depts.push(nombreNuevo);
+        }
+      } else {
+        depts = depts.filter(d => d !== nombreNuevo && d !== nombreAnterior);
+      }
+      const uniqueDepts = [...new Set(depts)];
+      esp.departamentos = uniqueDepts;
+      esp.departamento = uniqueDepts[0] || '';
+    });
+
+    sincronizarSedesParaDepartamento(nombreNuevo, Array.from(idsSeleccionados), currentDb);
+  }
+
+  const depActualizado = enriquecerDepartamento(currentDb.departamentos[index], currentDb);
+
+  currentDb.historialAuditoria.push({
+    id: `log-${Date.now()}`,
+    fecha: new Date().toISOString(),
+    accion: "ACTUALIZAR_DEPARTAMENTO",
+    descripcion: `Departamento "${depActualizado.nombre}" actualizado (${depActualizado.totalServicios} servicios inscritos, ${depActualizado.totalMedicos} médicos).`
+  });
+
+  db.save(currentDb);
+  res.json({ success: true, data: depActualizado });
+});
+
+app.delete('/api/departamentos/:id', (req, res) => {
+  const currentDb = db.get();
+  asegurarDepartamentosEnDb(currentDb);
+
+  const { id } = req.params;
+  const index = currentDb.departamentos.findIndex(d => d.id === id);
+  if (index === -1) {
+    return res.status(404).json({ success: false, error: "Departamento no encontrado" });
+  }
+
+  const dep = currentDb.departamentos[index];
+  const medicosAsociados = (currentDb.medicos || []).filter(m => m.departamento === dep.nombre);
+  if (medicosAsociados.length > 0 && req.query.forzar !== 'true') {
+    return res.status(400).json({
+      success: false,
+      error: `No se puede eliminar el departamento "${dep.nombre}" porque tiene ${medicosAsociados.length} médico(s) asignado(s). Reasigne primero esos médicos a otro departamento.`
+    });
+  }
+
+  // Quitar este departamento de todas las especialidades inscritas
+  (currentDb.especialidades || []).forEach(esp => {
+    const depts = obtenerDepartamentosDeEspecialidad(esp).filter(d => d !== dep.nombre);
+    esp.departamentos = depts;
+    esp.departamento = depts[0] || '';
+  });
+
+  currentDb.departamentos.splice(index, 1);
+
+  currentDb.historialAuditoria.push({
+    id: `log-${Date.now()}`,
+    fecha: new Date().toISOString(),
+    accion: "ELIMINAR_DEPARTAMENTO",
+    descripcion: `Departamento "${dep.nombre}" eliminado del sistema.`
+  });
+
+  db.save(currentDb);
+  res.json({ success: true, message: `Departamento "${dep.nombre}" eliminado exitosamente` });
+});
+
+// ==========================================
 // ESPECIALIDADES
 // ==========================================
 app.get('/api/especialidades', (req, res) => {
@@ -267,20 +620,24 @@ app.get('/api/especialidades', (req, res) => {
     const sede = currentDb.sedes.find(s => s.id === sedeId);
     if (sede) {
       const espIds = obtenerEspecialidadesHabilitadasParaSede(sede, currentDb);
-      const filtradas = currentDb.especialidades.filter(e => espIds.includes(e.id));
+      const filtradas = currentDb.especialidades
+        .filter(e => espIds.includes(e.id))
+        .map(normalizarEspecialidadRespuesta);
       return res.json({ success: true, data: filtradas });
     }
   }
 
-  res.json({ success: true, data: currentDb.especialidades });
+  res.json({ success: true, data: currentDb.especialidades.map(normalizarEspecialidadRespuesta) });
 });
 
 app.post('/api/especialidades', (req, res) => {
   const currentDb = db.get();
+  asegurarDepartamentosEnDb(currentDb);
   const {
     nombre,
     codigo,
     departamento,
+    departamentos,
     descripcion,
     duracionMinutos,
     icono,
@@ -311,11 +668,19 @@ app.post('/api/especialidades', (req, res) => {
     recs = recomendaciones.split('\n').map(r => r.trim()).filter(Boolean);
   }
 
+  let deptsFinal = [];
+  if (Array.isArray(departamentos)) {
+    deptsFinal = [...new Set(departamentos.map(d => String(d || '').trim()).filter(Boolean))];
+  } else if (departamento !== undefined && String(departamento || '').trim()) {
+    deptsFinal = [String(departamento).trim()];
+  }
+
   const nuevaEspecialidad = {
     id,
     nombre: nombre.trim(),
     codigo: (codigo || slug.toUpperCase().substring(0, 8) || 'ESP').trim(),
-    departamento: (departamento || 'Especialidades Médicas').trim(),
+    departamento: deptsFinal[0] || '',
+    departamentos: deptsFinal,
     descripcion: (descripcion || '').trim(),
     duracionMinutos: parseInt(duracionMinutos, 10) || 30,
     icono: icono || (esConsulta !== false ? 'Stethoscope' : 'Activity'),
@@ -326,20 +691,23 @@ app.post('/api/especialidades', (req, res) => {
   };
 
   currentDb.especialidades.push(nuevaEspecialidad);
+  asegurarDepartamentosEnDb(currentDb);
+  deptsFinal.forEach(depNom => sincronizarSedesParaDepartamento(depNom, [nuevaEspecialidad.id], currentDb));
 
   currentDb.historialAuditoria.push({
     id: `log-${Date.now()}`,
     fecha: new Date().toISOString(),
     accion: "CREAR_ESPECIALIDAD",
-    descripcion: `Nueva especialidad creada: ${nuevaEspecialidad.nombre} (${nuevaEspecialidad.codigo}) en [${nuevaEspecialidad.departamento}].`
+    descripcion: `Nueva especialidad creada: ${nuevaEspecialidad.nombre} (${nuevaEspecialidad.codigo}) en [${deptsFinal.join(', ') || 'Sin departamento'}].`
   });
 
   db.save(currentDb);
-  res.status(201).json({ success: true, data: nuevaEspecialidad });
+  res.status(201).json({ success: true, data: normalizarEspecialidadRespuesta(nuevaEspecialidad) });
 });
 
 app.put('/api/especialidades/:id', (req, res) => {
   const currentDb = db.get();
+  asegurarDepartamentosEnDb(currentDb);
   const { id } = req.params;
   const index = currentDb.especialidades.findIndex(e => e.id === id);
 
@@ -359,23 +727,36 @@ app.put('/api/especialidades/:id', (req, res) => {
     }
   }
 
+  let deptsFinal = obtenerDepartamentosDeEspecialidad(espPrev);
+  if (Array.isArray(body.departamentos)) {
+    deptsFinal = [...new Set(body.departamentos.map(d => String(d || '').trim()).filter(Boolean))];
+  } else if (body.departamento !== undefined) {
+    const depStr = String(body.departamento || '').trim();
+    deptsFinal = depStr ? [depStr] : [];
+  }
+
   currentDb.especialidades[index] = {
     ...espPrev,
     ...body,
     id,
+    departamentos: deptsFinal,
+    departamento: deptsFinal[0] || '',
     duracionMinutos: body.duracionMinutos !== undefined ? (parseInt(body.duracionMinutos, 10) || 30) : espPrev.duracionMinutos,
     recomendaciones: recs
   };
+
+  asegurarDepartamentosEnDb(currentDb);
+  deptsFinal.forEach(depNom => sincronizarSedesParaDepartamento(depNom, [id], currentDb));
 
   currentDb.historialAuditoria.push({
     id: `log-${Date.now()}`,
     fecha: new Date().toISOString(),
     accion: "MODIFICAR_ESPECIALIDAD",
-    descripcion: `Especialidad ${currentDb.especialidades[index].nombre} actualizada.`
+    descripcion: `Especialidad ${currentDb.especialidades[index].nombre} actualizada (${deptsFinal.join(', ') || 'Sin departamento'}).`
   });
 
   db.save(currentDb);
-  res.json({ success: true, data: currentDb.especialidades[index] });
+  res.json({ success: true, data: normalizarEspecialidadRespuesta(currentDb.especialidades[index]) });
 });
 
 app.delete('/api/especialidades/:id', (req, res) => {
@@ -431,11 +812,18 @@ app.get('/api/medicos', (req, res) => {
   if (departamento) {
     filtrados = filtrados.filter(m => m.departamento === departamento);
   }
-  if (especialidadId) {
+  if (especialidadId && !departamento) {
     const esp = currentDb.especialidades.find(e => e.id === especialidadId);
-    if (esp && esp.departamento) {
-      filtrados = filtrados.filter(m => m.departamento === esp.departamento || m.especialidadId === especialidadId);
+    const espDepts = obtenerDepartamentosDeEspecialidad(esp);
+    if (espDepts.length > 0) {
+      filtrados = filtrados.filter(m => espDepts.includes(m.departamento) || m.especialidadId === especialidadId);
     } else {
+      filtrados = filtrados.filter(m => m.especialidadId === especialidadId);
+    }
+  } else if (especialidadId && departamento) {
+    const esp = currentDb.especialidades.find(e => e.id === especialidadId);
+    const espDepts = obtenerDepartamentosDeEspecialidad(esp);
+    if (esp && !espDepts.includes(departamento)) {
       filtrados = filtrados.filter(m => m.especialidadId === especialidadId);
     }
   }
@@ -490,7 +878,9 @@ app.post('/api/medicos', (req, res) => {
     if (!Array.isArray(sedeAsociada.especialidadesHabilitadas)) {
       sedeAsociada.especialidadesHabilitadas = [];
     }
-    const espsDelDepto = currentDb.especialidades.filter(e => e.departamento === depFinal).map(e => e.id);
+    const espsDelDepto = currentDb.especialidades
+      .filter(e => obtenerDepartamentosDeEspecialidad(e).includes(depFinal))
+      .map(e => e.id);
     espsDelDepto.forEach(espId => {
       if (!sedeAsociada.especialidadesHabilitadas.includes(espId)) {
         sedeAsociada.especialidadesHabilitadas.push(espId);
@@ -536,7 +926,9 @@ app.put('/api/medicos/:id', (req, res) => {
     if (!Array.isArray(sedeAsociada.especialidadesHabilitadas)) {
       sedeAsociada.especialidadesHabilitadas = [];
     }
-    const espsDelDepto = currentDb.especialidades.filter(e => e.departamento === medActualizado.departamento).map(e => e.id);
+    const espsDelDepto = currentDb.especialidades
+      .filter(e => obtenerDepartamentosDeEspecialidad(e).includes(medActualizado.departamento))
+      .map(e => e.id);
     espsDelDepto.forEach(espId => {
       if (!sedeAsociada.especialidadesHabilitadas.includes(espId)) {
         sedeAsociada.especialidadesHabilitadas.push(espId);
@@ -941,12 +1333,15 @@ app.get('/api/disponibilidad/proximos-dias', (req, res) => {
     return res.status(400).json({ success: false, error: "especialidadId o departamento es requerido" });
   }
 
-  const targetDept = departamento || (especialidadId ? currentDb.especialidades.find(e => e.id === especialidadId)?.departamento : null);
+  const espObj = especialidadId ? currentDb.especialidades.find(e => e.id === especialidadId) : null;
+  const targetDepts = departamento
+    ? [departamento]
+    : obtenerDepartamentosDeEspecialidad(espObj);
 
   // Filtrar médicos activos por departamento clínico
   let medicosDisponibles = currentDb.medicos.filter(m => {
     if (m.activo === false) return false;
-    if (targetDept && m.departamento === targetDept) return true;
+    if (targetDepts.length > 0 && targetDepts.includes(m.departamento)) return true;
     if (especialidadId && m.especialidadId === especialidadId) return true;
     return false;
   });
@@ -1513,6 +1908,63 @@ app.post('/api/citas/:id/reasignar', (req, res) => {
 });
 
 // ==========================================
+// REGISTRO DE VISITAS WEB Y ANALÍTICAS
+// ==========================================
+app.post('/api/visitas', (req, res) => {
+  try {
+    const currentDb = db.get();
+    if (!Array.isArray(currentDb.visitas)) {
+      currentDb.visitas = [];
+    }
+
+    const { seccion = 'Portal Institucional', dispositivo, path: rutaWeb = '/' } = req.body || {};
+    const ua = (req.headers['user-agent'] || '').toLowerCase();
+
+    // Detección de dispositivo
+    let dispDetectado = dispositivo;
+    if (!dispDetectado) {
+      if (/tablet|ipad/i.test(ua)) {
+        dispDetectado = 'tablet';
+      } else if (/mobile|iphone|android|phone/i.test(ua)) {
+        dispDetectado = 'movil';
+      } else {
+        dispDetectado = 'computador';
+      }
+    }
+
+    // Fecha y hora en Colombia (UTC-5)
+    const ahora = new Date();
+    const utcMs = ahora.getTime() + (ahora.getTimezoneOffset() * 60000);
+    const colDate = new Date(utcMs - (5 * 60 * 60 * 1000));
+    const fechaStr = colDate.toISOString().split('T')[0];
+    const horaStr = colDate.toTimeString().slice(0, 5);
+
+    const nuevaVisita = {
+      id: `vis-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+      timestamp: ahora.getTime(),
+      fecha: fechaStr,
+      hora: horaStr,
+      seccion: String(seccion || 'Portal Institucional').trim(),
+      dispositivo: dispDetectado,
+      ruta: String(rutaWeb || '/').trim()
+    };
+
+    currentDb.visitas.push(nuevaVisita);
+
+    // Mantener hasta 15,000 registros para no sobrecargar almacenamiento
+    if (currentDb.visitas.length > 15000) {
+      currentDb.visitas = currentDb.visitas.slice(-15000);
+    }
+
+    db.save(currentDb);
+    res.json({ success: true, id: nuevaVisita.id });
+  } catch (error) {
+    console.error('Error registrando visita web:', error);
+    res.status(500).json({ success: false, error: 'Error al registrar visita' });
+  }
+});
+
+// ==========================================
 // MÉTRICAS Y DASHBOARD PARA ADMINISTRACIÓN
 // ==========================================
 app.get('/api/metricas', (req, res) => {
@@ -1547,6 +1999,48 @@ app.get('/api/metricas', (req, res) => {
     };
   });
 
+  // Analíticas de Visitas Web
+  const visitas = Array.isArray(currentDb.visitas) ? currentDb.visitas : [];
+  const totalVisitas = visitas.length;
+  const visitasHoy = visitas.filter(v => v.fecha === hoyStr).length;
+  const mesActualStr = hoyStr.substring(0, 7);
+  const visitasMes = visitas.filter(v => v.fecha && v.fecha.startsWith(mesActualStr)).length;
+
+  const visitasMovil = visitas.filter(v => v.dispositivo === 'movil').length;
+  const visitasComputador = visitas.filter(v => v.dispositivo === 'computador' || v.dispositivo === 'escritorio').length;
+  const visitasTablet = visitas.filter(v => v.dispositivo === 'tablet').length;
+
+  const pctMovil = totalVisitas > 0 ? Math.round((visitasMovil / totalVisitas) * 100) : 0;
+  const pctComputador = totalVisitas > 0 ? Math.round((visitasComputador / totalVisitas) * 100) : 0;
+  const pctTablet = totalVisitas > 0 ? Math.round((visitasTablet / totalVisitas) * 100) : 0;
+
+  // Desglose por Sección
+  const seccionCounts = {};
+  visitas.forEach(v => {
+    const sec = v.seccion || 'Portal Institucional';
+    seccionCounts[sec] = (seccionCounts[sec] || 0) + 1;
+  });
+  const visitasPorSeccion = Object.entries(seccionCounts).map(([nombre, cantidad]) => ({
+    nombre,
+    cantidad,
+    porcentaje: totalVisitas > 0 ? Math.round((cantidad / totalVisitas) * 100) : 0
+  })).sort((a, b) => b.cantidad - a.cantidad);
+
+  // Tendencia últimos 7 días
+  const diasSemana = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+  const ultimos7Dias = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(Date.now() - i * 86400000);
+    const dStr = d.toISOString().split('T')[0];
+    const cDia = visitas.filter(v => v.fecha === dStr).length;
+    const diaNombre = diasSemana[d.getDay()];
+    ultimos7Dias.push({
+      fecha: dStr,
+      etiqueta: `${diaNombre} ${dStr.slice(8, 10)}`,
+      visitas: cDia
+    });
+  }
+
   res.json({
     success: true,
     data: {
@@ -1560,7 +2054,20 @@ app.get('/api/metricas', (req, res) => {
       totalMedicos: currentDb.medicos.filter(m => m.activo).length,
       sedesStats: sedesConConteo,
       especialidadesStats: especialidadesConConteo,
-      ultimasCitas: currentDb.citas.slice(-6).reverse().map(c => enrichCita(c, currentDb))
+      ultimasCitas: currentDb.citas.slice(-6).reverse().map(c => enrichCita(c, currentDb)),
+      visitasWeb: {
+        total: totalVisitas,
+        hoy: visitasHoy,
+        mes: visitasMes,
+        movil: visitasMovil,
+        computador: visitasComputador,
+        tablet: visitasTablet,
+        pctMovil,
+        pctComputador,
+        pctTablet,
+        porSeccion: visitasPorSeccion,
+        ultimos7Dias
+      }
     }
   });
 });

@@ -89,6 +89,14 @@ export default function PortalWebIPS({ onIrControlCitas, onIrConsulta, initialSe
     }
   }, [initialSection]);
 
+  function scrollToSection(seccionId, subnavKey) {
+    if (subnavKey) setSubnavActivo(subnavKey);
+    const el = document.getElementById(seccionId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
   // ScrollSpy para subbarra de navegación rápida
   useEffect(() => {
     let ticking = false;
@@ -409,7 +417,7 @@ export default function PortalWebIPS({ onIrControlCitas, onIrConsulta, initialSe
             <span>IPS HABILITADA POR EL MINISTERIO DE SALUD Y PROTECCIÓN SOCIAL • CÓDIGO 0500109842-01</span>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', alignItems: 'center' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1.5rem', alignItems: 'center' }}>
             <div>
               <h1
                 style={{
@@ -488,22 +496,25 @@ export default function PortalWebIPS({ onIrControlCitas, onIrConsulta, initialSe
                   <span>Consultar Cita por Cédula</span>
                 </button>
 
-                <a
-                  href="#seccion-pqrs"
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('seccion-pqrs', 'pqrs')}
                   style={{
+                    background: 'transparent',
+                    border: 'none',
                     color: 'var(--brand-cyan)',
                     fontSize: '0.82rem',
                     fontWeight: 700,
                     display: 'flex',
                     alignItems: 'center',
                     gap: '0.35rem',
-                    textDecoration: 'none',
-                    padding: '0.4rem 0.6rem'
+                    padding: '0.4rem 0.6rem',
+                    cursor: 'pointer'
                   }}
                 >
                   <FileText size={15} />
                   <span>Radicar PQRS</span>
-                </a>
+                </button>
               </div>
             </div>
 
@@ -608,86 +619,91 @@ export default function PortalWebIPS({ onIrControlCitas, onIrConsulta, initialSe
           }}
         >
           <div style={{ display: 'flex', gap: '0.4rem', whiteSpace: 'nowrap' }}>
-            <a
-              href="#seccion-servicios"
+            <button
+              type="button"
+              onClick={() => scrollToSection('seccion-servicios', 'servicios')}
               className="btn btn-secondary"
               style={{
                 fontSize: '0.74rem',
                 padding: '0.35rem 0.75rem',
-                textDecoration: 'none',
                 background: subnavActivo === 'servicios' ? 'var(--brand-cyan-light)' : '#F1F5F9',
                 borderColor: subnavActivo === 'servicios' ? 'var(--brand-cyan)' : '#E2E8F0',
                 color: subnavActivo === 'servicios' ? 'var(--brand-cyan-dark)' : '#334155',
-                fontWeight: subnavActivo === 'servicios' ? 800 : 600
+                fontWeight: subnavActivo === 'servicios' ? 800 : 600,
+                cursor: 'pointer'
               }}
             >
               <Stethoscope size={14} color="var(--brand-cyan)" />
               <span>Servicios & Especialidades</span>
-            </a>
-            <a
-              href="#seccion-datos-curiosos"
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection('seccion-datos-curiosos', 'curiosos')}
               className="btn btn-secondary"
               style={{
                 fontSize: '0.74rem',
                 padding: '0.35rem 0.75rem',
-                textDecoration: 'none',
                 background: subnavActivo === 'curiosos' ? 'var(--brand-green-light)' : '#F1F5F9',
                 borderColor: subnavActivo === 'curiosos' ? 'var(--brand-green)' : '#E2E8F0',
                 color: subnavActivo === 'curiosos' ? 'var(--brand-green-dark)' : '#334155',
-                fontWeight: subnavActivo === 'curiosos' ? 800 : 600
+                fontWeight: subnavActivo === 'curiosos' ? 800 : 600,
+                cursor: 'pointer'
               }}
             >
               <BookOpen size={14} color="var(--brand-green)" />
               <span>Datos Curiosos ({datosCuriosos.length})</span>
-            </a>
-            <a
-              href="#seccion-galeria"
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection('seccion-galeria', 'galeria')}
               className="btn btn-secondary"
               style={{
                 fontSize: '0.74rem',
                 padding: '0.35rem 0.75rem',
-                textDecoration: 'none',
                 background: subnavActivo === 'galeria' ? '#FDF2F7' : '#F1F5F9',
                 borderColor: subnavActivo === 'galeria' ? '#EF5E95' : '#E2E8F0',
                 color: subnavActivo === 'galeria' ? '#EF5E95' : '#334155',
-                fontWeight: subnavActivo === 'galeria' ? 800 : 600
+                fontWeight: subnavActivo === 'galeria' ? 800 : 600,
+                cursor: 'pointer'
               }}
             >
               <ImageIcon size={14} color="#EF5E95" />
               <span>Galería Multimedia ({galeriaItems.length})</span>
-            </a>
-            <a
-              href="#seccion-pqrs"
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection('seccion-pqrs', 'pqrs')}
               className="btn btn-secondary"
               style={{
                 fontSize: '0.74rem',
                 padding: '0.35rem 0.75rem',
-                textDecoration: 'none',
                 background: subnavActivo === 'pqrs' ? '#FEF3C7' : '#F1F5F9',
                 borderColor: subnavActivo === 'pqrs' ? '#D97706' : '#E2E8F0',
                 color: subnavActivo === 'pqrs' ? '#D97706' : '#334155',
-                fontWeight: subnavActivo === 'pqrs' ? 800 : 600
+                fontWeight: subnavActivo === 'pqrs' ? 800 : 600,
+                cursor: 'pointer'
               }}
             >
               <FileText size={14} color="#D97706" />
               <span>Atención PQRS</span>
-            </a>
-            <a
-              href="#seccion-sedes"
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection('seccion-sedes', 'sedes')}
               className="btn btn-secondary"
               style={{
                 fontSize: '0.74rem',
                 padding: '0.35rem 0.75rem',
-                textDecoration: 'none',
                 background: subnavActivo === 'sedes' ? 'var(--brand-cyan-light)' : '#F1F5F9',
                 borderColor: subnavActivo === 'sedes' ? 'var(--brand-cyan)' : '#E2E8F0',
                 color: subnavActivo === 'sedes' ? 'var(--brand-cyan-dark)' : '#334155',
-                fontWeight: subnavActivo === 'sedes' ? 800 : 600
+                fontWeight: subnavActivo === 'sedes' ? 800 : 600,
+                cursor: 'pointer'
               }}
             >
               <Building2 size={14} color="var(--brand-cyan-dark)" />
               <span>Sedes & Contacto</span>
-            </a>
+            </button>
           </div>
 
           <a
@@ -968,7 +984,9 @@ export default function PortalWebIPS({ onIrControlCitas, onIrConsulta, initialSe
                           <iframe
                             src={formatVideoEmbed(item.urlMedia)}
                             title={item.titulo}
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            loading="lazy"
+                            tabIndex={-1}
+                            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
                             allowFullScreen
                             style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: 'none' }}
                           />

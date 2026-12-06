@@ -985,10 +985,30 @@ textarea {
   max-width: 1200px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-columns: 2fr 1fr 1fr auto;
   gap: 1.5rem;
+  align-items: start;
   padding-bottom: 1.5rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.supersalud-logo-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  text-decoration: none;
+}
+
+.supersalud-logo-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-cyan);
+  box-shadow: 0 8px 20px rgba(54, 176, 193, 0.35);
 }
 
 .footer-bottom {
@@ -1000,16 +1020,112 @@ textarea {
   font-size: 0.75rem;
 }
 
-/* Responsive */
+/* Responsive enhancements for Admin Dashboard and Mobile Experience */
+
+/* Subtabs bar for Admin */
+.admin-subtabs-bar {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  border-top: 1px solid #E2E8F0;
+  padding-top: 0.9rem;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 0.5rem;
+  scrollbar-width: thin;
+}
+
+.admin-subtabs-bar::-webkit-scrollbar {
+  height: 4px;
+}
+
+.admin-subtabs-bar::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+
+.admin-subtabs-bar .btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (min-width: 1100px) {
+  .admin-subtabs-bar {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+
+/* Responsive Table */
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  width: 100%;
+  max-width: 100%;
+  position: relative;
+  scrollbar-width: thin;
+}
+
+.table-responsive::-webkit-scrollbar {
+  height: 6px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+
+.custom-table {
+  width: 100%;
+  min-width: 780px; /* Ensures columns never squeeze into illegible widths on mobile screens */
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.85rem;
+}
+
+/* 2-Column Responsive Form Grid */
+.form-grid-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* Pausas Médicas Form Grid */
+.pausa-form-grid {
+  display: grid;
+  grid-template-columns: 120px 120px 1fr auto;
+  gap: 0.5rem;
+  align-items: flex-end;
+}
+
+/* Metricas Subgrid */
+.metricas-subgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+/* Responsive Breakpoints */
 @media (max-width: 900px) {
   .header-container {
     flex-direction: column;
     align-items: stretch;
+    gap: 0.8rem;
   }
 
   .nav-tabs-wrapper {
     overflow-x: auto;
     width: 100%;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .nav-tabs-wrapper::-webkit-scrollbar {
+    display: none;
   }
 
   .form-grid {
@@ -1022,10 +1138,148 @@ textarea {
 
   .hero-card {
     flex-direction: column;
-    padding: 1.8rem;
+    padding: 1.5rem 1.2rem;
+    gap: 1rem;
   }
 
   .footer-container {
     grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 0.6rem;
+    text-align: center;
+  }
+
+  .metricas-subgrid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .top-notice-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+    padding: 0.45rem 0.8rem;
+    font-size: 0.68rem;
+  }
+
+  .top-notice-bar > div {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .main-wrapper {
+    margin: 0.75rem auto 1.5rem;
+    padding: 0 0.6rem;
+  }
+
+  .card-panel {
+    padding: 1rem 0.85rem;
+    border-radius: var(--radius-sm);
+    margin-bottom: 1rem;
+  }
+
+  .panel-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.8rem;
+  }
+
+  .panel-header > div:last-child {
+    width: 100%;
+  }
+
+  .panel-title {
+    font-size: 1.1rem;
+  }
+
+  .panel-subtitle {
+    font-size: 0.78rem;
+  }
+
+  .kpi-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .kpi-card {
+    padding: 0.9rem 0.75rem;
+    gap: 0.75rem;
+  }
+
+  .kpi-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .kpi-data h3 {
+    font-size: 1.35rem;
+  }
+
+  .kpi-data p {
+    font-size: 0.7rem;
+  }
+
+  .modal-backdrop {
+    padding: 0.5rem;
+    align-items: center;
+  }
+
+  .modal-content {
+    padding: 1.25rem 0.9rem !important;
+    max-height: 92vh !important;
+    border-radius: 12px !important;
+    width: 100% !important;
+  }
+
+  .form-grid-2col {
+    grid-template-columns: 1fr !important;
+    gap: 0.75rem;
+  }
+
+  .pausa-form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pausa-form-grid > div:nth-child(3),
+  .pausa-form-grid > button {
+    grid-column: span 2;
+    width: 100%;
+  }
+
+  .custom-table th {
+    padding: 0.65rem 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  .custom-table td {
+    padding: 0.65rem 0.75rem;
+    font-size: 0.78rem;
+  }
+
+  .selection-grid {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .btn {
+    font-size: 0.78rem;
+    padding: 0.45rem 0.8rem;
   }
 }

@@ -283,7 +283,8 @@ const INITIAL_DATA = {
       accion: "INICIALIZACION",
       descripcion: "Sistema de citas IPS ARCAL configurado con 4 sedes y 9 especialidades habilitadas."
     }
-  ]
+  ],
+  visitas: []
 };
 
 // Cargar o inicializar base de datos
@@ -339,6 +340,10 @@ function loadDB() {
       }
       if (!Array.isArray(data.pqrs)) {
         data.pqrs = [];
+        needsSave = true;
+      }
+      if (!Array.isArray(data.visitas)) {
+        data.visitas = [];
         needsSave = true;
       }
 
